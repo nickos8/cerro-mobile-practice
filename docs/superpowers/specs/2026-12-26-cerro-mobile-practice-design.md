@@ -17,7 +17,7 @@ The developer has about two months of experience at the company. They know React
 ## 2. Goals
 
 1. A driver can go through one full day's work, end to end, on made-up data:
-   sign in, pick role, vehicle check, see trips, open a pickup manifest, accept or fail each TN, open a delivery manifest, record delivery with proof (photo and signature), or a failed delivery with a reason.
+   sign in, pick role, vehicle check, see trips, open a pickup manifest, record each TN as picked up (with photo and signature) or failed, open a delivery manifest, record delivery with proof (photo and signature), or a failed delivery with a reason.
 2. Each TN and HWB shows its **status timeline**, including the office steps done on the web (booking, HWB creation, transfer), so the senior sees the whole Cerro flow, not only the driver's part.
 3. The app talks to a fake API over real HTTP, using the **same endpoint paths as the Cerro web app** where they exist. Request bodies are **invented**, built from the field names known in `cerro_docs/05-data-model.md`, because what the web sends has never been seen. All API calls live in `src/api/`, so switching to the real API later means changing the base URL **plus** adjusting the bodies in that one folder. *(Claude's call.)*
 4. **Offline demo**: when the fake server is stopped, the driver's updates are saved on the phone and sent when it is back, with a simple Sync logs screen.
@@ -45,8 +45,21 @@ The developer has about two months of experience at the company. They know React
 
 - About 2.5 weeks, including New Year, at roughly 2 hours a day: 25 to 35 hours of work in total.
 - **Machine:** Windows laptop with WSL. Node, Android Studio and the Android SDK are installed on Windows. Run Expo and the fake server from **Windows PowerShell**, not WSL, because the emulator runs on Windows.
-- **Way of working:** code is shown in chat and the developer types it in. Claude does not write code files in this project.
+- **Way of working:** code is shown in chat and the developer types it in. Claude does not write app code files in this project. **Exception (developer's decision, Dec 28):** Claude writes the test files, for the fake server endpoints and the offline queue only. The developer runs them with `npm test`.
 - **Emulator limits:** camera is a virtual scene, barcode scanning is unreliable, GPS uses fake locations. Every scan step also has a "type the TN or HWB" input.
+
+### If time runs short (developer's decision, Dec 28)
+
+Checkpoint on **Jan 4, 2027**. If the work is behind, cut in this order:
+
+1. Location on proof of delivery
+2. ~~Odometer photo~~ now part of the main build, because the prototype requires it
+3. Barcode scanning (the "type the TN or HWB" box stays)
+4. Sync logs detail
+
+The "only if time allows" screens from the prototype are cut before anything on this list.
+
+Never cut: signature, status timeline, offline queue.
 
 ## 6. Approaches considered
 
@@ -69,7 +82,7 @@ A third option, MSW (a request-mocking library), was dropped: awkward in React N
 | Job | Choice |
 |---|---|
 | Language | JavaScript |
-| App | Expo (React Native), blank JavaScript template, Expo Router added |
+| App | Expo **SDK 57** (React Native), blank JavaScript template, Expo Router added. SDK 57 is pinned because the current NativeWind release (4.2.7) lists support for it, not for SDK 58 *(Claude's call)* |
 | API calls and caching | Axios + TanStack Query |
 | Shared state | Zustand |
 | Forms | React Hook Form + Zod |
@@ -79,7 +92,7 @@ A third option, MSW (a request-mocking library), was dropped: awkward in React N
 | Camera and scan | `expo-camera` |
 | Location on POD | `expo-location` |
 | Signature | `react-native-signature-canvas` |
-| Fake server | Node + Express, in-memory data loaded from seed files |
+| Fake server | Node + Express, data loaded from seed files and saved to a local JSON file |
 
 ### Project layout
 
@@ -98,16 +111,35 @@ cerro-mobile-practice/
 
 ### Screens (Driver role)
 
-1. **Sign in**: email and password. Then **Pick role** (only Driver is active; the others show "coming soon").
-2. **Driver home**: everything locked until today's vehicle check is submitted.
-3. **Vehicle check**: odometer reading and photo, the BLOWBAGETS checklist (Battery, Lights, Oil, Water, Brakes, Air, Gas, Engine, Tires, Self), each OK or Defect.
-4. **My trips**: trips assigned to this driver; acknowledge a trip.
-5. **Trip**: its pickup manifests (PM) and delivery manifests (DM).
-6. **Pickup manifest**: list of TNs. For each: Accept (actual date and time, remarks) or Fail (reason, remarks). Scan or type the TN.
-7. **Delivery manifest**: list of HWBs. For each: Delivered (received by, photo, signature, location) or Failed (reason, remarks, photo).
-8. **TN / HWB detail**: the status timeline.
-9. **Sync logs**: waiting, sent and failed updates.
+The developer's own prototype ("NEW Cerro Mobile", 38 screens, shared Dec 28) is the reference for how the Driver screens look and flow. None of its names, numbers or logos are copied into the app.
+
+1. **Sign in**, then a **"Sign in as"** sheet with the five roles. Only Driver is active; the others say "Coming soon".
+2. **Driver home**: this week's numbers, three tiles (Vehicle check, My trips, Report incident), the trip in progress, an offline banner, and a bottom bar with Home, Scan and Settings. Everything except Vehicle check and Settings stays locked until today's check is submitted.
+3. **Vehicle check**: a sheet for the odometer reading and photo (both required), then the BLOWBAGETS checklist (Battery, Lights, Oil, Water, Brakes, Air, Gas, Engine, Tires, Self), each OK or Defect, with "Mark rest OK". A defect opens a note, a photo and a "Critical defect" switch.
+4. **My trips**: Pending and Completed tabs. Tapping a new trip opens a sheet with **Acknowledge** and **Can't take**. Tapping any other trip shows its pickup and delivery manifests.
+5. **Pickup manifests** and **Delivery manifests**: the lists of PMs and DMs in the trip.
+6. **One manifest**: Pending and Completed tabs. A PM lists its TNs. A DM lists its HWBs, shown by TN, as in the prototype. Tapping a row opens a details sheet with two sliders: successful or failed.
+7. **Update form**, the same three steps for pickups and deliveries: Details, Photo, Signature.
+   - Success needs who released or received the cargo, a name, a photo and a signature.
+   - Failure needs a reason and remarks. Photo and signature are optional.
+8. **TN / HWB history**: the status timeline, opened from the details sheet. The prototype has this only for customers; it stays here because it is what shows the whole Cerro flow.
+9. **Sync logs**: waiting, sent and failed updates, with "Sync now".
 10. **Settings**: sign out, reset demo data.
+
+**Settled by the prototype** (these were guesses before): the failure reasons, the proof needed for a pickup, the vehicle check fields, declining a trip, and that a dispatcher verifies the check before handing over the key.
+
+**Where the prototype is unclear or disagrees with itself.** What we build is Claude's call. These are good questions for the senior:
+
+| Prototype | What we build |
+|---|---|
+| Scanning for a successful pickup or delivery finishes it at once, but sliding asks for a photo and signature | Scanning opens the same form, so nothing is finished without proof |
+| A photo step exists, but the form can be sent without a photo | The photo is required for a success |
+| Trips show "Ready" and "In progress", but nothing starts a trip | The first pickup or delivery result starts it |
+| After a critical defect it says to wait for another vehicle, yet the trips unlock | The trips stay locked |
+| Progress is in "stops", and the totals don't match the lists | Progress counts TNs and HWBs |
+| Signing out loses unsent updates | We follow it, with the warning, and suggest blocking it in `IDEAS.md` |
+
+**In the prototype but not in this build:** the Dispatcher, Warehouse, Customer and Management screens, sign-up, forgot and change password, language, help, the signed HWB as a PDF with sharing, QR label printing, and driver ranking. **Only if time allows:** report incident, notifications, the offline download screens, the return check after a trip, and dark mode.
 
 ### Statuses and records
 
@@ -116,9 +148,9 @@ Initiated, For pickup first attempt, Accepted by courier, Failed, For pickup sec
 
 Trips (`TRP-…`) and vehicle checks do not exist on the web. Their fields come from the mobile canvas (Cerro Mobile design, Dec 2026). *(Claude's call where the canvas is silent.)*
 
-- **Trip**: `trip_no` (`TRP-YYYYMMDD-NNNN`), route name (for example "Area A → Area B"), date, start time, driver, helper, vehicle plate, status (`for_acknowledgement`, `ready`, `in_progress`, `completed`), and a list of stops. **One trip holds both pickup manifests (PM) and delivery manifests (DM).**
-- **Acknowledge**: moves a trip from `for_acknowledgement` to `ready`. Only a `ready` trip can be started; starting it sets `in_progress`. A trip is `completed` when every TN and HWB in it has a result.
-- **Vehicle check**: vehicle plate, type (pre-trip), odometer km, odometer photo, 10 BLOWBAGETS items each `ok` or `defect` with a note and a "critical" flag.
+- **Trip**: `trip_no` (`TRP-YYYYMMDD-NNNN`), route name (for example "Area A → Area B"), date, start time, driver, helper, vehicle plate, status (`for_acknowledgement`, `ready`, `in_progress`, `completed`, `declined`). **One trip holds both pickup manifests (PM) and delivery manifests (DM).**
+- **Acknowledge**: moves a trip from `for_acknowledgement` to `ready`. **Can't take** sets `declined` and removes it from the driver's list. The first pickup or delivery result on a `ready` trip sets `in_progress`. A trip is `completed` when every TN and HWB in it has a result.
+- **Vehicle check**: vehicle plate, type (pre-trip), odometer km, odometer photo, 10 BLOWBAGETS items each `ok` or `defect`, with a note, a photo and a "critical" flag for a defect.
 - **Lock rule**: Driver home stays locked until today's pre-trip check is submitted. In the real design a dispatcher then verifies it and releases the key; dispatcher is out of scope, so the fake server **releases it automatically**, except that a **critical defect puts the vehicle on hold** and trips stay locked (shown in the demo as a message). Post-trip check is out of scope.
 
 ### Fake API endpoints
@@ -134,11 +166,15 @@ Where the web has a call, use its path. Where it doesn't, the path is invented a
 | Record delivery results on a DM | `POST /api/delivery-run` | web (same call that creates the list, per `04-modules/06-delivery.md`) |
 | My trips | `GET /api/mobile/trips` | invented |
 | Acknowledge trip | `POST /api/mobile/trips/{id}/acknowledge` | invented |
+| Decline trip | `POST /api/mobile/trips/{id}/decline` | invented |
 | Vehicle check | `POST /api/mobile/vehicle-checks` | invented |
 | TN timeline | `GET /api/booking-trns/{id}` | invented shape |
+| HWB timeline | `GET /api/mobile/hwbs/{id}` | invented |
 | Reset demo | `POST /api/mock/reset` | mock only |
 
-Login returns a token, sent as `Authorization: Bearer <token>`. One demo driver account.
+Login returns a token, sent as `Authorization: Bearer <token>`. One demo driver account. Exact request and response fields are in the plan, `docs/superpowers/plans/2026-12-28-cerro-mobile-practice.md`.
+
+**The server's data must survive a restart** *(Claude's call)*. The demo stops and restarts the server (section 8, steps 4 and 5). With data only in memory, that restart would erase the accepted pickups, the vehicle check and the login token. So after every change the server saves its data, including tokens, to `mock-server/data.json` (git-ignored) and loads that file when it starts. If the file is missing, it loads the seed files. "Reset demo" goes back to the seed files, but keeps the current login.
 
 ### Offline rule
 
@@ -150,7 +186,7 @@ Login returns a token, sent as `Authorization: Bearer <token>`. One demo driver 
 
 1. Start the fake server and the app in PowerShell; open the emulator.
 2. Sign in, pick Driver, do the vehicle check, acknowledge a trip.
-3. Accept two pickups, fail one; open a TN and show its timeline.
+3. Record two pickups with photo and signature, fail one; open a TN and show its timeline.
 4. Stop the fake server. Record a delivery with photo and signature. Show it waiting in Sync logs.
 5. Start the server again. Show it sent.
 6. Walk through the code: `src/api/`, `mock-server/`, `src/offline/`.
@@ -166,7 +202,7 @@ Login returns a token, sent as `Authorization: Bearer <token>`. One demo driver 
 
 ## 10. Left to the builder
 
-- Exact screen layout and styling, within the Cerro teal look of the canvas.
+- Exact screen layout and styling, as long as it follows the prototype.
 - How much made-up data: about 5 bookings, 2 trips, 10 to 15 TNs is enough.
 - Retry timing for the offline queue.
 - Order of building, as long as goals 1 to 3 come before goal 4.
