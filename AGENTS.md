@@ -13,7 +13,7 @@ A **practice** version of "Cerro Mobile", a field app (drivers, warehouse) for t
 ## Rules you must follow
 
 1. **Do not write app code files.** Show code in chat; the developer types it in to learn. Docs (like this file) are fine.
-   - Possible exception being decided: the AI writes **test files only** (fake server endpoints + offline queue, run with `npm test`). Not confirmed yet; ask before writing tests.
+   - Exception, confirmed by the developer on 2026-12-28: the AI writes the **test files** (fake server endpoints + offline queue only, run with `npm test`).
 2. **No real data.** No real client, consignee, staff name, phone number or address, including from the company's prototype PDF or design canvas. Invent everything ("Sample Trading", "Demo Store").
 3. **Never connect to the real Cerro API or web app.** It is production. Use only `mock-server/`.
 4. **No company code** copied into this repo.

@@ -45,7 +45,7 @@ The developer has about two months of experience at the company. They know React
 
 - About 2.5 weeks, including New Year, at roughly 2 hours a day: 25 to 35 hours of work in total.
 - **Machine:** Windows laptop with WSL. Node, Android Studio and the Android SDK are installed on Windows. Run Expo and the fake server from **Windows PowerShell**, not WSL, because the emulator runs on Windows.
-- **Way of working:** code is shown in chat and the developer types it in. Claude does not write code files in this project.
+- **Way of working:** code is shown in chat and the developer types it in. Claude does not write app code files in this project. **Exception (developer's decision, Dec 28):** Claude writes the test files, for the fake server endpoints and the offline queue only. The developer runs them with `npm test`.
 - **Emulator limits:** camera is a virtual scene, barcode scanning is unreliable, GPS uses fake locations. Every scan step also has a "type the TN or HWB" input.
 
 ## 6. Approaches considered
