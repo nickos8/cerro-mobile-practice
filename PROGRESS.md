@@ -4,7 +4,7 @@ Last updated: 2026-12-28
 
 ## Where we are
 
-**Phase: design and plan both drafted, waiting for the developer's review. No app code yet. Nothing installed or scaffolded yet.**
+**Phase: building. Task 1 of the plan (set up the app and server) started on Dec 28.**
 
 | Step | Status |
 |---|---|
@@ -15,9 +15,9 @@ Last updated: 2026-12-28
 | 5. Write the design doc | Draft done: `docs/superpowers/specs/2026-12-26-cerro-mobile-practice-design.md` |
 | 6. Reviewer check of the design | Done; 3 gaps fixed (request bodies invented, delivery = `POST /api/delivery-run`, trip/vehicle-check rules). Second read on Dec 28 fixed 3 more: server data survives a restart, start-trip call, HWB timeline call |
 | 7. Developer answers 2 open questions | Done (see below) |
-| 8. Developer approves the design doc | **Waiting** |
-| 9. Day-by-day plan to the demo (superpowers `writing-plans`) | Draft done: `docs/superpowers/plans/2026-12-28-cerro-mobile-practice.md`; **waiting** for review together with the design |
-| 10. Build | Not started |
+| 8. Developer approves the design doc | Developer asked to stop planning and follow the prototype (Dec 28) |
+| 9. Day-by-day plan to the demo (superpowers `writing-plans`) | Draft done: `docs/superpowers/plans/2026-12-28-cerro-mobile-practice.md` |
+| 10. Build | Task 1 in progress |
 
 ## Answered questions (Dec 28)
 
@@ -26,8 +26,7 @@ Last updated: 2026-12-28
 
 ## Next steps
 
-1. Developer reads and approves the design doc and the plan together. Point out the AI's own calls in it: invented request bodies, automatic key release, critical defect puts the vehicle on hold, trip fields, offline queue in scope, server data saved to a file so it survives the restart in the demo, Warehouse stretch goal, reset-demo button.
-2. Build from Task 1 of the plan, with code shown in chat. Tick the plan's checkboxes as you go.
+1. Build from Task 1 of the plan, with code shown in chat. Tick the plan's checkboxes as you go.
 
 The design and plan follow the developer's prototype (Driver role) since Dec 28. Section 7 of the design lists where the prototype is unclear and what we build instead.
 
