@@ -29,7 +29,9 @@ Last updated: 2026-12-28
 1. Developer reads and approves the design doc and the plan together. Point out the AI's own calls in it: invented request bodies, automatic key release, critical defect puts the vehicle on hold, trip fields, offline queue in scope, server data saved to a file so it survives the restart in the demo, Warehouse stretch goal, reset-demo button.
 2. Build from Task 1 of the plan, with code shown in chat. Tick the plan's checkboxes as you go.
 
-The check of the real Cerro web is on hold, so request bodies, trip fields and failure reasons are still guesses. They are marked `GUESS` in the plan.
+The design and plan follow the developer's prototype (Driver role) since Dec 28. Section 7 of the design lists where the prototype is unclear and what we build instead.
+
+The check of the real Cerro web is on hold, so request bodies and trip fields are still guesses. They are marked `GUESS` in the plan.
 
 ## Side tasks (not blocking)
 
