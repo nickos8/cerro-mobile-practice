@@ -79,7 +79,7 @@ A third option, MSW (a request-mocking library), was dropped: awkward in React N
 | Camera and scan | `expo-camera` |
 | Location on POD | `expo-location` |
 | Signature | `react-native-signature-canvas` |
-| Fake server | Node + Express, in-memory data loaded from seed files |
+| Fake server | Node + Express, data loaded from seed files and saved to a local JSON file |
 
 ### Project layout
 
@@ -134,11 +134,15 @@ Where the web has a call, use its path. Where it doesn't, the path is invented a
 | Record delivery results on a DM | `POST /api/delivery-run` | web (same call that creates the list, per `04-modules/06-delivery.md`) |
 | My trips | `GET /api/mobile/trips` | invented |
 | Acknowledge trip | `POST /api/mobile/trips/{id}/acknowledge` | invented |
+| Start trip | `POST /api/mobile/trips/{id}/start` | invented |
 | Vehicle check | `POST /api/mobile/vehicle-checks` | invented |
 | TN timeline | `GET /api/booking-trns/{id}` | invented shape |
+| HWB timeline | `GET /api/mobile/hwbs/{id}` | invented |
 | Reset demo | `POST /api/mock/reset` | mock only |
 
 Login returns a token, sent as `Authorization: Bearer <token>`. One demo driver account.
+
+**The server's data must survive a restart** *(Claude's call)*. The demo stops and restarts the server (section 8, steps 4 and 5). With data only in memory, that restart would erase the accepted pickups, the vehicle check and the login token. So after every change the server saves its data, including tokens, to `mock-server/data.json` (git-ignored) and loads that file when it starts. If the file is missing, it loads the seed files. "Reset demo" goes back to the seed files, but keeps the current login.
 
 ### Offline rule
 
