@@ -35,7 +35,7 @@ One session is about 2 hours. Total: 16 sessions, about 32 hours.
 
 **Checkpoint, Jan 4:** if Task 7 isn't done that day, you are behind. Task 14 holds everything that can be cut, with the first thing to cut built last, so cutting means stopping Task 14 early or skipping it. Its two sessions become catch-up time.
 
-**Warehouse stretch goal:** the spec allows it only if goals 1 to 4 are done by Jan 8. This calendar finishes them on Jan 9, so it has no task here.
+**This plan covers phase 1 only**, the Driver role for the January demo. Phases 2 to 6 (the rest of the Driver role, then Dispatcher, Warehouse, Customer and Management) are listed with their session counts in `ROADMAP.md`. Each phase gets its own detailed plan just before it starts, because it builds on what the one before it taught us. Anything Task 14 doesn't reach moves to phase 2.
 
 ## Global constraints
 
@@ -429,10 +429,10 @@ Stop when time runs out. Items 1 to 3 are your cut list backwards. Items 4 to 6 
 
 **Files:** `IDEAS.md`, `README.md`
 
-- [ ] **Step 1:** Write `IDEAS.md` in your own words: the five ideas in section 9 of the spec, the roles left out, and anything you noticed while building.
+- [ ] **Step 1:** Write `IDEAS.md` in your own words: the five ideas in section 10 of the spec, and anything you noticed while building.
 - [ ] **Step 2:** Write a short `README.md`: what this is, how to start the server and the app, and where to look in the code.
 - [ ] **Step 3:** Run `npm test` once more. Expected: all pass.
-- [ ] **Step 4:** Do the whole demo script (section 8 of the spec) twice, with a timer, starting from Reset demo data.
+- [ ] **Step 4:** Do the whole demo script (section 9 of the spec) twice, with a timer, starting from Reset demo data.
 - [ ] **Step 5:** Record the second run as a backup in case the emulator misbehaves on the day.
 - [ ] **Step 6:** Commit: `add ideas and readme`.
 

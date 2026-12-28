@@ -8,7 +8,7 @@ A **practice** version of "Cerro Mobile", a field app (drivers, warehouse) for t
 
 - Demo to the senior: second week of January 2027, on an Android emulator, with the code open.
 - Stack: React Native (Expo, **JavaScript**, not TypeScript) + a Node/Express fake API in `mock-server/`.
-- Scope: Driver role only. Full details: `docs/superpowers/specs/2026-12-26-cerro-mobile-practice-design.md`.
+- Scope: the full prototype, all five roles. Driver first, for the January demo; then the rest of Driver, Dispatcher, Warehouse, Customer, Management. Build order: `ROADMAP.md`. Full details: `docs/superpowers/specs/2026-12-26-cerro-mobile-practice-design.md`.
 
 ## Rules you must follow
 

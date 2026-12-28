@@ -1,8 +1,12 @@
 # Roadmap
 
+The goal is the full prototype: all five roles. The Driver role comes first, for the demo in the week of Jan 11.
+
 Build one module at a time, from top to bottom. A module is done when you can do its "Done when" on the emulator, or when `npm test` passes for the server ones. Then tick it and commit.
 
 The details of each step are in the [plan](docs/superpowers/plans/2026-12-28-cerro-mobile-practice.md). The screens are in the [prototype](docs/prototype/cerro-mobile-prototype.pdf); the page numbers below are its PDF pages.
+
+## Phase 1: Driver, for the demo (16 sessions, by Jan 11)
 
 | | Module | What you build | Prototype page | Done when | Day | Plan task |
 |---|---|---|---|---|---|---|
@@ -23,6 +27,62 @@ The details of each step are in the [plan](docs/superpowers/plans/2026-12-28-cer
 - The **server comes first**, so every screen has data to show.
 - Modules 3 to 7 follow the **driver's day**: sign in, check the vehicle, take a trip, pick up, deliver.
 - **Offline comes after** the normal flow works, because it saves and resends the same updates.
-- **Extras come last**, so they are the first to drop if time runs out.
+- **Extras come last**. Any that don't fit move to phase 2.
 
-If module 5 isn't done by **Jan 4**, skip module 10.
+If module 5 isn't done by **Jan 4**, move module 10 to phase 2.
+
+## After the demo: the other phases
+
+One session is about 2 hours. These counts are estimates; the first modules of phase 1 will show how fast you really go. Each phase gets its own detailed plan just before it starts.
+
+### Phase 2: the rest of the Driver role (about 6 sessions)
+
+| | Module | What you build | Prototype page | Sessions |
+|---|---|---|---|---|
+| ⬜ | **12. Incidents and notifications** | Report incident, the bell and its list (whatever module 10 didn't reach) | 7, 15 | 1 |
+| ⬜ | **13. Return check and offline screens** | Post-trip vehicle check, "Preparing offline data", update check when the app opens | 5, 6, 14 | 2 |
+| ⬜ | **14. Signed HWB and labels** | HWB as a PDF with the signature, share, QR labels for each piece | 13 | 2 |
+| ⬜ | **15. Accounts and dark mode** | Sign-up, forgot and change password, dark mode | 1, 2, 4 | 1 |
+
+### Phase 3: Dispatcher (about 7 sessions)
+
+| | Module | What you build | Prototype page | Sessions |
+|---|---|---|---|---|
+| ⬜ | **16. Dispatcher server and home** | Data and calls for this role, numbers of the day, "Needs attention" | 17 | 2 |
+| ⬜ | **17. Vehicle inspections** | Verify and release the key, or hold the vehicle. The Driver's lock now waits for this | 20 | 1 |
+| ⬜ | **18. Assign trip** | Pick driver, vehicle, time and stops. The trip appears in the Driver's list | 18 | 2 |
+| ⬜ | **19. Incidents and live tracking** | Incident list and status; map with made-up positions | 19, 21 | 2 |
+
+### Phase 4: Warehouse (about 11 sessions)
+
+| | Module | What you build | Prototype page | Sessions |
+|---|---|---|---|---|
+| ⬜ | **20. Warehouse server and home** | Data and calls for this role, numbers of the day | 22 | 2 |
+| ⬜ | **21. Cargo acceptance** | Accept picked-up TNs one by one or in bulk, with condition and remarks | 23 | 2 |
+| ⬜ | **22. Scan, load and unload** | Scan and validate; count pieces on and off a truck; confirm a shortage | 24, 25 | 3 |
+| ⬜ | **23. Inter-origin transfer** | Two-step form, transfer list, dispatch, receive, transmittal | 26, 27 | 3 |
+| ⬜ | **24. Exceptions** | Report damaged or missing cargo, supervisor review | 28 | 1 |
+
+### Phase 5: Customer (about 6 sessions)
+
+| | Module | What you build | Prototype page | Sessions |
+|---|---|---|---|---|
+| ⬜ | **25. Customer server, home and shipments** | Data and calls for this role, search, list with filters | 29, 31 | 2 |
+| ⬜ | **26. Track shipment and proof of delivery** | Arrival time, history, signature and photos from the Driver | 30, 33 | 2 |
+| ⬜ | **27. Requests and alerts** | Request a pickup, ask a question, updates and their settings | 32, 34 | 2 |
+
+### Phase 6: Management (about 6 sessions)
+
+| | Module | What you build | Prototype page | Sessions |
+|---|---|---|---|---|
+| ⬜ | **28. Management server and dashboard** | Data and calls for this role, numbers and charts | 35 | 3 |
+| ⬜ | **29. Approvals** | Approve, reject or return, with remarks | 36 | 1 |
+| ⬜ | **30. Billing and alerts** | Receivables and aging, operational alerts | 37, 38 | 2 |
+
+### Finish (about 2 sessions)
+
+| | Module | What you build | Prototype page | Sessions |
+|---|---|---|---|---|
+| ⬜ | **31. One shipment through all roles** | Follow one shipment from trip to customer, fix what doesn't connect, rehearse | | 2 |
+
+**Total after the demo: about 38 sessions, or 76 hours.** At one session a day from Jan 12, that ends around Feb 18.
