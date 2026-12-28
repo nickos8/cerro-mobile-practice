@@ -79,6 +79,7 @@ The structure with all five roles is in `docs/STRUCTURE.md`. Phase 1 needs these
 app/_layout.js                 providers; sends signed-out users to sign-in
 app/index.js                   sends you to sign-in or to your role's home
 app/sign-in.js                 form and "Sign in as" sheet
+app/driver/_layout.js          lets only the Driver role in
 app/driver/(tabs)/_layout.js          bottom bar: Home, Scan, Settings
 app/driver/(tabs)/index.js            driver home
 app/driver/(tabs)/settings.js
@@ -96,13 +97,14 @@ src/store/session.js           Zustand: token, user, role
 src/offline/queue.js           queue rules, no React and no imports
 src/offline/sqliteStorage.js   saves the queue on the phone
 src/offline/index.js           joins queue, storage and API; retry timer
-src/constants/statuses.js, reasons.js, blowbagets.js
+src/constants/statuses.js, reasons.js, blowbagets.js, roles.js
 src/components/                Button, Header, Tabs, StatusBadge, ProgressCard, Sheet,
-                               PhotoField, SignatureField, SlideToConfirm, CodeInput
+                               PhotoField, SignatureField, SlideToConfirm, CodeInput, StatTile, Timeline
+src/utils/dates.js             "Today, 1:30 PM"
 mock-server/server.js          starts on port 3000
-mock-server/src/app.js, store.js
+mock-server/src/app.js, store.js, auth.js    auth.js checks the token
 mock-server/src/routes/        auth, trips, vehicleChecks, pickup, delivery, history, mock
-mock-server/seed/seed.js       made-up data
+mock-server/seed/              seed.js joins users.js, vehicles.js, shipments.js, trips.js
 mock-server/tests/             written by the AI
 tests/offline/                 written by the AI
 ```
