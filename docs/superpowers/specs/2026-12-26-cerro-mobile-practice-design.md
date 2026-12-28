@@ -80,7 +80,7 @@ A third option, MSW (a request-mocking library), was dropped: awkward in React N
 | Job | Choice |
 |---|---|
 | Language | JavaScript |
-| App | Expo (React Native), blank JavaScript template, Expo Router added |
+| App | Expo **SDK 57** (React Native), blank JavaScript template, Expo Router added. SDK 57 is pinned because the current NativeWind release (4.2.7) lists support for it, not for SDK 58 *(Claude's call)* |
 | API calls and caching | Axios + TanStack Query |
 | Shared state | Zustand |
 | Forms | React Hook Form + Zod |
@@ -151,7 +151,7 @@ Where the web has a call, use its path. Where it doesn't, the path is invented a
 | HWB timeline | `GET /api/mobile/hwbs/{id}` | invented |
 | Reset demo | `POST /api/mock/reset` | mock only |
 
-Login returns a token, sent as `Authorization: Bearer <token>`. One demo driver account.
+Login returns a token, sent as `Authorization: Bearer <token>`. One demo driver account. Exact request and response fields are in the plan, `docs/superpowers/plans/2026-12-28-cerro-mobile-practice.md`.
 
 **The server's data must survive a restart** *(Claude's call)*. The demo stops and restarts the server (section 8, steps 4 and 5). With data only in memory, that restart would erase the accepted pickups, the vehicle check and the login token. So after every change the server saves its data, including tokens, to `mock-server/data.json` (git-ignored) and loads that file when it starts. If the file is missing, it loads the seed files. "Reset demo" goes back to the seed files, but keeps the current login.
 
