@@ -26,6 +26,8 @@ Last updated: 2026-12-28
 
 ## Next steps
 
+See `ROADMAP.md` for the modules in build order. Tick each one there when it is done.
+
 1. Build from Task 1 of the plan, with code shown in chat. Tick the plan's checkboxes as you go.
 
 The design and plan follow the developer's prototype (Driver role) since Dec 28. Section 7 of the design lists where the prototype is unclear and what we build instead.
