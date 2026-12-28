@@ -73,17 +73,20 @@ Font: Barlow. Teal header, white cards with rounded corners. Buttons are 48 high
 
 ## Files
 
+The structure with all five roles is in `docs/STRUCTURE.md`. Phase 1 needs these:
+
 ```
 app/_layout.js                 providers; sends signed-out users to sign-in
+app/index.js                   sends you to sign-in or to your role's home
 app/sign-in.js                 form and "Sign in as" sheet
-app/(tabs)/_layout.js          bottom bar: Home, Scan, Settings
-app/(tabs)/index.js            driver home
-app/(tabs)/settings.js
-app/vehicle-check.js
-app/trips.js                   list and trip sheet
-app/manifests/[tripId]/[type].js    list of PMs or DMs; type is "pickup" or "delivery"
-app/manifest/[type]/[id].js    one PM or DM, with the details sheet
-app/update/[type]/[id].js      the three-step form for one TN or HWB
+app/driver/(tabs)/_layout.js          bottom bar: Home, Scan, Settings
+app/driver/(tabs)/index.js            driver home
+app/driver/(tabs)/settings.js
+app/driver/vehicle-check.js
+app/driver/trips.js                   list and trip sheet
+app/driver/manifests/[tripId]/[type].js    list of PMs or DMs; type is "pickup" or "delivery"
+app/driver/manifest/[type]/[id].js    one PM or DM, with the details sheet
+app/driver/update/[type]/[id].js      the three-step form for one TN or HWB
 app/history/[type]/[id].js
 app/sync-logs.js
 src/api/client.js              Axios, base URL, token
@@ -256,7 +259,7 @@ The dates in the data are built from today's date, so **reset the demo data on t
 
 ### Task 5: Sign in and pick a role (2 h)
 
-**Files:** `src/api/client.js`, `src/api/auth.js`, `src/store/session.js`, `app/_layout.js`, `app/sign-in.js`, `src/components/Button.js`, `Sheet.js`
+**Files:** `src/api/client.js`, `src/api/auth.js`, `src/store/session.js`, `app/_layout.js`, `app/index.js`, `app/sign-in.js`, `src/components/Button.js`, `Sheet.js`
 
 **Produces:**
 - `api`: the Axios instance, `baseURL` `http://10.0.2.2:3000`, timeout 5 seconds, adds the token
@@ -265,13 +268,13 @@ The dates in the data are built from today's date, so **reset the demo data on t
 
 - [ ] **Step 1:** Type the API client and the session store. A `401` from any call except login signs the user out.
 - [ ] **Step 2:** Type the sign-in form with React Hook Form and Zod: the email must look like an email, the password can't be empty.
-- [ ] **Step 3:** Type the "Sign in as" sheet with the five roles. Driver works; the others say "Coming soon".
+- [ ] **Step 3:** Type the "Sign in as" sheet with the five roles. Driver works; the others say "Coming soon". Change `app/index.js` from "Hello" to a redirect: sign-in when signed out, `/driver` when signed in.
 - [ ] **Step 4:** Check on the emulator: a wrong password shows the server's message; with the server stopped, the message is "Can't reach the server"; after signing in, closing and reopening the app keeps you signed in.
 - [ ] **Step 5:** Commit: `add sign in and role`.
 
 ### Task 6: Home and bottom bar (2 h)
 
-**Files:** `src/api/trips.js`, `app/(tabs)/_layout.js`, `app/(tabs)/index.js`, `app/(tabs)/settings.js`
+**Files:** `src/api/trips.js`, `app/driver/(tabs)/_layout.js`, `app/driver/(tabs)/index.js`, `app/driver/(tabs)/settings.js`
 
 **Produces:** `useTrips()`: TanStack Query result with `data: { vehicle, week, trips }`, query key `['trips']`
 
@@ -283,7 +286,7 @@ The dates in the data are built from today's date, so **reset the demo data on t
 
 ### Task 7: Vehicle check, and checkpoint (2 h)
 
-**Files:** `src/api/submitUpdate.js`, `src/api/vehicleCheck.js`, `src/constants/blowbagets.js`, `src/components/PhotoField.js`, `app/vehicle-check.js`
+**Files:** `src/api/submitUpdate.js`, `src/api/vehicleCheck.js`, `src/constants/blowbagets.js`, `src/components/PhotoField.js`, `app/driver/vehicle-check.js`
 
 **Produces:**
 - `submitUpdate({ kind, key, path, body }) -> Promise<{ state, note }>`. `state` is `sent`, `waiting`, `already_inputted` or `failed`. For now it posts straight to the server, with `tapped_at` added to the body, and never returns `waiting`. Task 13 changes only the inside.
@@ -301,7 +304,7 @@ The dates in the data are built from today's date, so **reset the demo data on t
 
 ### Task 8: Trips and manifest lists (2 h)
 
-**Files:** `app/trips.js`, `app/manifests/[tripId]/[type].js`, `src/components/Header.js`, `Tabs.js`, `StatusBadge.js`, `ProgressCard.js`
+**Files:** `app/driver/trips.js`, `app/driver/manifests/[tripId]/[type].js`, `src/components/Header.js`, `Tabs.js`, `StatusBadge.js`, `ProgressCard.js`
 
 **Produces:**
 - `<Tabs options value onChange />`, with counts such as "Pending · 4"
@@ -316,7 +319,7 @@ The dates in the data are built from today's date, so **reset the demo data on t
 
 ### Task 9: One manifest, with sliders (2 h)
 
-**Files:** `app/manifest/[type]/[id].js`, `src/components/SlideToConfirm.js`, `src/components/CodeInput.js`
+**Files:** `app/driver/manifest/[type]/[id].js`, `src/components/SlideToConfirm.js`, `src/components/CodeInput.js`
 
 **Produces:**
 - `<SlideToConfirm label tone onConfirm />`: `tone` is `success` or `danger`. It fires past 85% of the way; before that it slides back. Built with React Native's `PanResponder`, so there is nothing new to install.
@@ -324,14 +327,14 @@ The dates in the data are built from today's date, so **reset the demo data on t
 
 - [ ] **Step 1:** Type the list: number, name, contact, phone, pieces. Finished rows go to Completed with "Picked up", "Delivered" or "Failed", and can't be opened for an update.
 - [ ] **Step 2:** Type the details sheet: shipper, consignee, contact, phone, address, and a "See history" link.
-- [ ] **Step 3:** Type the slider, and put two in the sheet. Each opens `app/update/[type]/[id]` with `result` set to `ok` or `fail`. For screen readers, a double tap does the same as sliding.
+- [ ] **Step 3:** Type the slider, and put two in the sheet. Each opens `app/driver/update/[type]/[id]` with `result` set to `ok` or `fail`. For screen readers, a double tap does the same as sliding.
 - [ ] **Step 4:** Add the box to type a TN or HWB. A match opens its details sheet. One that isn't on this manifest shows "Not on this manifest".
 - [ ] **Step 5:** Check on the emulator: slide halfway and let go, and it returns; slide fully, and the form opens.
 - [ ] **Step 6:** Commit: `add manifest screen`.
 
 ### Task 10: Three-step update form (2 h)
 
-**Files:** `app/update/[type]/[id].js`, `src/components/SignatureField.js`, `src/api/pickup.js`, `src/api/delivery.js`, `src/constants/reasons.js`
+**Files:** `app/driver/update/[type]/[id].js`, `src/components/SignatureField.js`, `src/api/pickup.js`, `src/api/delivery.js`, `src/constants/reasons.js`
 
 **Produces:**
 - `acceptPickup({ trnId, releasedByType, releasedBy, photo, signature, remarks })`
@@ -396,7 +399,7 @@ The file has no imports, so the tests run in plain Node with a pretend storage a
 
 ### Task 13: Queue in the app, Sync logs, Settings (2 h)
 
-**Files:** `src/offline/sqliteStorage.js`, `src/offline/index.js`, `src/api/submitUpdate.js`, `app/sync-logs.js`, `app/(tabs)/settings.js`, `app/_layout.js`
+**Files:** `src/offline/sqliteStorage.js`, `src/offline/index.js`, `src/api/submitUpdate.js`, `app/sync-logs.js`, `app/driver/(tabs)/settings.js`, `app/_layout.js`
 
 **Produces:**
 - `createSqliteStorage() -> storage`

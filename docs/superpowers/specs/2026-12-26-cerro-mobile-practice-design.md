@@ -111,7 +111,7 @@ A third option, MSW (a request-mocking library), was dropped: awkward in React N
 
 ```
 cerro-mobile-practice/
-  app/                 screens (Expo Router, one file per screen)
+  app/                 screens (Expo Router, one file per screen), one folder per role; full tree in docs/STRUCTURE.md
   src/api/             Axios client and one file per area (auth, trips, pickup, delivery)
   src/store/           Zustand stores (session, role, offline queue)
   src/offline/         queue saved in expo-sqlite, sender, sync log
