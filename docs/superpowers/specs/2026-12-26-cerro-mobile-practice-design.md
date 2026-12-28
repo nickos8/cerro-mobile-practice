@@ -48,6 +48,17 @@ The developer has about two months of experience at the company. They know React
 - **Way of working:** code is shown in chat and the developer types it in. Claude does not write app code files in this project. **Exception (developer's decision, Dec 28):** Claude writes the test files, for the fake server endpoints and the offline queue only. The developer runs them with `npm test`.
 - **Emulator limits:** camera is a virtual scene, barcode scanning is unreliable, GPS uses fake locations. Every scan step also has a "type the TN or HWB" input.
 
+### If time runs short (developer's decision, Dec 28)
+
+Checkpoint on **Jan 4, 2027**. If the work is behind, cut in this order:
+
+1. Location on proof of delivery
+2. Odometer photo
+3. Barcode scanning (the "type the TN or HWB" box stays)
+4. Sync logs detail
+
+Never cut: signature, status timeline, offline queue.
+
 ## 6. Approaches considered
 
 | | A. Fake data inside the app | **B. Small fake server on the laptop (picked)** |
