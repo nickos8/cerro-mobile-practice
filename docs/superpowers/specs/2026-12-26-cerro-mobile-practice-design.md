@@ -111,7 +111,7 @@ cerro-mobile-practice/
 
 ### Screens (Driver role)
 
-The developer's own prototype ("NEW Cerro Mobile", 38 screens, shared Dec 28) is the reference for how the Driver screens look and flow. None of its names, numbers or logos are copied into the app.
+The developer's own prototype ("NEW Cerro Mobile", 38 screens, shared Dec 28) is the reference for how the Driver screens look and flow. A cleaned copy is in `docs/prototype/`: the PDF for a quick look, and the HTML to click through in a browser. People, companies, contact details and street addresses in it were replaced with made-up ones. Use it for looks and flow only; the app has its own made-up data.
 
 1. **Sign in**, then a **"Sign in as"** sheet with the five roles. Only Driver is active; the others say "Coming soon".
 2. **Driver home**: this week's numbers, three tiles (Vehicle check, My trips, Report incident), the trip in progress, an offline banner, and a bottom bar with Home, Scan and Settings. Everything except Vehicle check and Settings stays locked until today's check is submitted.
