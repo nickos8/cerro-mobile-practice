@@ -8,7 +8,7 @@ Last updated: 2026-12-29
 
 ## Pick up here
 
-**Next: get "Hello Cerro" on the emulator, with `docs/SETUP.md`.** The steps were given to the developer on Dec 28, and no result has come back yet. No app or server code has been pushed. Check which files already exist on the laptop, then continue from the first step that isn't done.
+**Next: get "Hello Cerro" on the emulator, with `docs/SETUP.md`.** The steps were given to the developer on Dec 28, and no result has come back yet. No app or server code has been pushed. First check that the folder is on the Windows drive, not in WSL (step 0 of that file). Then check which files already exist on the laptop and continue from the first step that isn't done.
 
 After that, in this order:
 

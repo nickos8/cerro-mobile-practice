@@ -4,7 +4,37 @@ Goal: **"Hello Cerro" on the Android emulator.** This is Steps 1 to 5 of Task 1 
 
 Tried on Linux on Dec 28: the packages installed and the Android bundle built. **Not yet tried on Windows or on an emulator.**
 
-Use **Windows PowerShell**, not WSL. Start in the repo folder. Skip any step that is already done.
+Use **Windows PowerShell**, not WSL. Skip any step that is already done.
+
+## 0. The project must be on the Windows side
+
+The repo lives on the Windows drive, for example `C:\dev\cerro-mobile-practice`. Claude Code, Node, Expo, the fake server and the emulator all run from Windows. Avoid folders that OneDrive syncs, such as Desktop or Documents, because it would try to sync `node_modules`.
+
+**Check where you are:**
+
+```powershell
+(Get-Location).ProviderPath
+```
+
+| It shows | Meaning |
+|---|---|
+| `C:\...` | Good, this is the Windows side |
+| `\\wsl$\...` or `\\wsl.localhost\...` | Inside WSL. Move it, see below |
+
+If the terminal shows a path like `/home/...`, that is a WSL terminal. `/mnt/c/...` means the files are on Windows but the terminal is WSL: open PowerShell and go to the same folder under `C:\`.
+
+**New copy on Windows:**
+
+```powershell
+mkdir C:\dev -Force
+cd C:\dev
+git clone -b claude/project-thread-m5yvr5 https://github.com/nickos8/cerro-mobile-practice.git
+cd cerro-mobile-practice
+```
+
+**If the repo is inside WSL:** in the WSL folder, run `git status`. If it lists changes, commit and push them first. Then make the new copy above. Don't copy the old folder across: `node_modules` installed in WSL won't work properly on Windows. Keep the old folder until the new copy works, but don't work in it.
+
+All steps below start in the repo folder.
 
 ## 1. Check Node
 
