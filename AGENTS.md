@@ -18,7 +18,7 @@ A **practice** version of "Cerro Mobile", a field app (drivers, warehouse) for t
 3. **Never connect to the real Cerro API or web app.** It is production. Use only `mock-server/`.
 4. **No company code** copied into this repo.
 5. **Keep this repo private.** Never make it public.
-6. **The project lives on the Windows drive** (for example `C:\dev\cerro-mobile-practice`), never inside WSL. Run Claude Code, Expo and the fake server from **Windows PowerShell**, not WSL. If the current folder starts with `/home`, `/mnt` or `\\wsl`, stop and follow step 0 of `docs/SETUP.md`. The Android emulator reaches the laptop at `10.0.2.2`.
+6. **The project lives on the Windows drive**, `C:\dev\cerro-mobile-practice`. Claude Code and `git` run in WSL, from `/mnt/c/dev/cerro-mobile-practice`. `node`, `npm`, `npx`, Expo, the fake server and the tests run only on **Windows, through PowerShell** (`powershell.exe -NoProfile -Command "..."` when the AI runs one). Never run `npm` or `npx` directly in WSL. If the folder starts with `/home`, stop and follow step 0 of `docs/SETUP.md`. The Android emulator reaches the laptop at `10.0.2.2`.
 7. Explain simply (Feynman style) when the developer is confused. Ask one question at a time.
 
 ## Workflow being used

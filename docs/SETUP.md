@@ -4,37 +4,48 @@ Goal: **"Hello Cerro" on the Android emulator.** This is Steps 1 to 5 of Task 1 
 
 Tried on Linux on Dec 28: the packages installed and the Android bundle built. **Not yet tried on Windows or on an emulator.**
 
-Use **Windows PowerShell**, not WSL. Skip any step that is already done.
+Skip any step that is already done.
 
-## 0. The project must be on the Windows side
+## 0. Where things run
 
-The repo lives on the Windows drive, for example `C:\dev\cerro-mobile-practice`. Claude Code, Node, Expo, the fake server and the emulator all run from Windows. Avoid folders that OneDrive syncs, such as Desktop or Documents, because it would try to sync `node_modules`.
+The files are on the Windows drive. Claude Code runs in WSL and opens the same folder through `/mnt/c`.
 
-**Check where you are:**
-
-```powershell
-(Get-Location).ProviderPath
-```
-
-| It shows | Meaning |
+| What | Where |
 |---|---|
-| `C:\...` | Good, this is the Windows side |
-| `\\wsl$\...` or `\\wsl.localhost\...` | Inside WSL. Move it, see below |
+| Project folder | `C:\dev\cerro-mobile-practice`, which WSL sees as `/mnt/c/dev/cerro-mobile-practice` |
+| Claude Code and `git` | WSL |
+| `node`, `npm`, `npx`, Expo, the fake server, tests, the emulator | Windows PowerShell |
 
-If the terminal shows a path like `/home/...`, that is a WSL terminal. `/mnt/c/...` means the files are on Windows but the terminal is WSL: open PowerShell and go to the same folder under `C:\`.
+**Never run `npm` or `npx` directly in WSL.** It installs Linux versions of some packages into the same `node_modules`, and Windows then can't use them.
 
-**New copy on Windows:**
+**Get the project (WSL terminal):**
 
-```powershell
-mkdir C:\dev -Force
-cd C:\dev
+```bash
+mkdir -p /mnt/c/dev
+cd /mnt/c/dev
 git clone -b claude/project-thread-m5yvr5 https://github.com/nickos8/cerro-mobile-practice.git
 cd cerro-mobile-practice
+pwd
+claude
 ```
 
-**If the repo is inside WSL:** in the WSL folder, run `git status`. If it lists changes, commit and push them first. Then make the new copy above. Don't copy the old folder across: `node_modules` installed in WSL won't work properly on Windows. Keep the old folder until the new copy works, but don't work in it.
+`pwd` should show `/mnt/c/dev/cerro-mobile-practice`. If it starts with `/home`, the folder is on the Linux side: commit and push anything `git status` lists, then clone again as above. Don't copy the old folder over, because of its `node_modules`.
 
-All steps below start in the repo folder.
+**When Claude Code has to run a Windows command itself,** for example the tests, it goes through PowerShell from the repo folder. `npm.cmd` avoids the "running scripts is disabled" error:
+
+```bash
+powershell.exe -NoProfile -Command "npm.cmd test"
+```
+
+The developer runs `npx expo start` and the fake server in their own PowerShell windows, because both keep running.
+
+**All PowerShell steps below start here:**
+
+```powershell
+cd C:\dev\cerro-mobile-practice
+```
+
+If PowerShell says running scripts is disabled, use `npm.cmd` and `npx.cmd` instead of `npm` and `npx`.
 
 ## 1. Check Node
 
@@ -56,7 +67,7 @@ Copy-Item cerro-temp\assets cerro-mobile-practice -Recurse
 Remove-Item cerro-temp -Recurse -Force
 cd cerro-mobile-practice
 npm pkg set name=cerro-mobile-practice main=expo-router/entry
-Add-Content .gitignore "`nmock-server/data.json"
+Add-Content .gitignore "`nmock-server/data.json`n" -NoNewline
 ```
 
 ## 3. Install, one line at a time
