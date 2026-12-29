@@ -152,6 +152,23 @@ The developer's own prototype ("NEW Cerro Mobile", 38 screens, shared Dec 28) is
 | Progress is in "stops", and the totals don't match the lists | Progress counts TNs and HWBs |
 | Signing out loses unsent updates | We follow it, with the warning, and suggest blocking it in `IDEAS.md` |
 
+**Gaps in the other roles and between roles** (checked Dec 29, all 38 screens). Every link opens a screen that exists. What is missing is mostly the step between two roles. Defaults are Claude's call:
+
+| Missing in the prototype | What we build | Phase |
+|---|---|---|
+| No screen turns an accepted TN into an HWB, or puts HWBs on a delivery manifest | The server makes the HWB when Warehouse accepts the cargo, and makes the PM and DM when Dispatcher assigns the trip. On the web these are done by people | 3, 4 |
+| Dispatcher has no list of assigned trips. A declined trip is "sent back to dispatch" but shows nowhere, and a trip's driver or vehicle can't be changed | A "Trips" list with status and "Change driver or vehicle" | 3 |
+| "Can't take" asks for no reason | Ask for a short reason, shown to Dispatcher | 3 |
+| A vehicle on hold can never come back into use, even after Management approves the repair | A "Back in service" button in the On hold tab, usable after the approval | 3, 6 |
+| Failed pickups and deliveries have no next step | They go back to "Stops to assign" for the second attempt | 3 |
+| A pickup request goes "to Dispatch", but no Dispatcher screen shows it | It appears as a pickup in "Stops to assign", and its status follows the trip | 5 |
+| The pickup request doesn't ask where the cargo goes or who receives it | Add destination, receiver name, address and contact | 5 |
+| Customer concerns go to "Customer service", which is not one of the five roles | They stay "Received"; sample answers come from the seed data | 5 |
+| Only maintenance approvals have a source. Discount, fuel advance, write-off and overtime come from nowhere | Those four come from the seed data | 6 |
+| Customers see "Out for delivery" and "Departed origin hub", which are not in the 14 Cerro statuses | Customer wording is only a label made from the real status and the trip | 5 |
+
+None of these change the setup or the phase 1 server. Phase 1 already keeps one record per TN and HWB with its history, and `roles` as a list on each user, which is what the later roles need.
+
 **Not in phase 1:** everything listed under phases 2 to 6 in section 3. Driver ranking, language and help are single rows in the prototype with nothing behind them, so they are shown but do nothing.
 
 ### Statuses and records

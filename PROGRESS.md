@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-28
+Last updated: 2026-12-29
 
 ## Where we are
 
@@ -30,7 +30,7 @@ See `ROADMAP.md` for the modules in build order. Tick each one there when it is 
 
 1. Build from Task 1 of the plan, with code shown in chat. Tick the plan's checkboxes as you go.
 
-The design and plan follow the developer's prototype since Dec 28. **Scope: the full prototype, all five roles** (developer's decision, Dec 28), Driver first. Section 8 of the design lists where the prototype is unclear and what we build instead.
+The design and plan follow the developer's prototype since Dec 28. **Scope: the full prototype, all five roles** (developer's decision, Dec 28), Driver first. Section 8 of the design lists where the prototype is unclear and what we build instead, including gaps between the roles (checked Dec 29).
 
 The check of the real Cerro web is on hold, so request bodies and trip fields are still guesses. They are marked `GUESS` in the plan.
 

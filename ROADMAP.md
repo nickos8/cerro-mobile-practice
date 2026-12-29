@@ -44,13 +44,13 @@ One session is about 2 hours. These counts are estimates; the first modules of p
 | ⬜ | **14. Signed HWB and labels** | HWB as a PDF with the signature, share, QR labels for each piece | 13 | 2 |
 | ⬜ | **15. Accounts and dark mode** | Sign-up, forgot and change password, dark mode | 1, 2, 4 | 1 |
 
-### Phase 3: Dispatcher (about 7 sessions)
+### Phase 3: Dispatcher (about 8 sessions)
 
 | | Module | What you build | Prototype page | Sessions |
 |---|---|---|---|---|
 | ⬜ | **16. Dispatcher server and home** | Data and calls for this role, numbers of the day, "Needs attention" | 17 | 2 |
-| ⬜ | **17. Vehicle inspections** | Verify and release the key, or hold the vehicle. The Driver's lock now waits for this | 20 | 1 |
-| ⬜ | **18. Assign trip** | Pick driver, vehicle, time and stops. The trip appears in the Driver's list | 18 | 2 |
+| ⬜ | **17. Vehicle inspections** | Verify and release the key, or hold the vehicle. The Driver's lock now waits for this. "Back in service" ends a hold *(not in the prototype)* | 20 | 1 |
+| ⬜ | **18. Assign trip** | Pick driver, vehicle, time and stops. The trip appears in the Driver's list. Trips list with declined trips and "Change driver or vehicle"; failed stops come back for a second attempt *(not in the prototype)* | 18 | 3 |
 | ⬜ | **19. Incidents and live tracking** | Incident list and status; map with made-up positions | 19, 21 | 2 |
 
 ### Phase 4: Warehouse (about 11 sessions)
@@ -58,7 +58,7 @@ One session is about 2 hours. These counts are estimates; the first modules of p
 | | Module | What you build | Prototype page | Sessions |
 |---|---|---|---|---|
 | ⬜ | **20. Warehouse server and home** | Data and calls for this role, numbers of the day | 22 | 2 |
-| ⬜ | **21. Cargo acceptance** | Accept picked-up TNs one by one or in bulk, with condition and remarks | 23 | 2 |
+| ⬜ | **21. Cargo acceptance** | Accept picked-up TNs one by one or in bulk, with condition and remarks. The server then makes the HWB | 23 | 2 |
 | ⬜ | **22. Scan, load and unload** | Scan and validate; count pieces on and off a truck; confirm a shortage | 24, 25 | 3 |
 | ⬜ | **23. Inter-origin transfer** | Two-step form, transfer list, dispatch, receive, transmittal | 26, 27 | 3 |
 | ⬜ | **24. Exceptions** | Report damaged or missing cargo, supervisor review | 28 | 1 |
@@ -69,7 +69,7 @@ One session is about 2 hours. These counts are estimates; the first modules of p
 |---|---|---|---|---|
 | ⬜ | **25. Customer server, home and shipments** | Data and calls for this role, search, list with filters | 29, 31 | 2 |
 | ⬜ | **26. Track shipment and proof of delivery** | Arrival time, history, signature and photos from the Driver | 30, 33 | 2 |
-| ⬜ | **27. Requests and alerts** | Request a pickup, ask a question, updates and their settings | 32, 34 | 2 |
+| ⬜ | **27. Requests and alerts** | Request a pickup (with destination and receiver; it reaches Dispatcher), ask a question, updates and their settings | 32, 34 | 2 |
 
 ### Phase 6: Management (about 6 sessions)
 
@@ -85,4 +85,4 @@ One session is about 2 hours. These counts are estimates; the first modules of p
 |---|---|---|---|---|
 | ⬜ | **31. One shipment through all roles** | Follow one shipment from trip to customer, fix what doesn't connect, rehearse | | 2 |
 
-**Total after the demo: about 38 sessions, or 76 hours.** At one session a day from Jan 12, that ends around Feb 18.
+**Total after the demo: about 39 sessions, or 78 hours.** At one session a day from Jan 12, that ends around Feb 19.
