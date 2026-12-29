@@ -167,6 +167,8 @@ Error answers are `{ message }`:
 
 **Files:** Expo files, `babel.config.js`, `metro.config.js`, `tailwind.config.js`, `global.css`, `app/_layout.js`, `app/index.js`, `mock-server/package.json`, `mock-server/server.js`, `mock-server/src/app.js`, `mock-server/src/routes/auth.js`. Test: `mock-server/tests/auth.test.js`
 
+**Steps 1 to 5 in full, with every command and file:** `docs/SETUP.md`
+
 **Produces:** `createApp({ dataFile }) -> Express app` (a named export of `mock-server/src/app.js`)
 
 - [ ] **Step 1:** In the folder *above* the repo, run `npx create-expo-app@latest cerro-temp --template blank@sdk-57 --no-install`. Copy only `app.json`, `package.json`, `.gitignore` and `assets/` into the repo, then delete `cerro-temp`. Don't copy any other file, because an `AGENTS.md` or `CLAUDE.md` from the template would replace ours.
