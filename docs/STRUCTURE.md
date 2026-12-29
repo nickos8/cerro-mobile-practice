@@ -36,10 +36,10 @@ cerro-mobile-practice/
 │   │   ├── update/
 │   │   │   └── [type]/[id].js         details, photo, signature
 │   │   ├── labels/
-│   │   │   └── [trnId].js             QR labels, one per piece
+│   │   │   └── [id].js                QR labels, one per piece
 │   │   ├── report-incident.js         type, what happened, photos
 │   │   ├── notifications.js           new trips, checks, announcements
-│   │   └── offline-download.js        gets today's data ready
+│   │   └── start.js                   update check, gets today's data ready
 │   │
 │   ├── dispatcher/
 │   │   ├── _layout.js                 lets only the Dispatcher role in
@@ -91,6 +91,7 @@ cerro-mobile-practice/
 ├── src/                               CODE THE SCREENS SHARE
 │   ├── api/                           calls to the server
 │   │   ├── client.js                  Axios, base URL, token
+│   │   ├── queryClient.js             keeps loaded data and refreshes it
 │   │   ├── submitUpdate.js            one door for updates that work offline
 │   │   ├── auth.js                    sign in, sign up, passwords
 │   │   ├── trips.js                   list, acknowledge, decline, assign
@@ -114,40 +115,62 @@ cerro-mobile-practice/
 │   │
 │   ├── components/                    pieces used on many screens
 │   │   ├── Button.js
-│   │   ├── Header.js                  teal top bar with back arrow
+│   │   ├── Screen.js                  teal top bar with back arrow, page, footer
+│   │   ├── Input.js                   text box
+│   │   ├── TextField.js               text box joined to a form
+│   │   ├── Choice.js                  pick one of a few
+│   │   ├── Row.js                     lines with a link, switch or fact
+│   │   ├── Toast.js                   short message that goes away
+│   │   ├── DoneBanner.js              "Pickup successful"
+│   │   ├── DocumentScreen.js          shows a paper, share and print
+│   │   ├── CameraModal.js             camera, and asking permission
 │   │   ├── Tabs.js                    "Pending · 4 / Completed · 2"
 │   │   ├── Sheet.js                   panel that slides up
 │   │   ├── StatusBadge.js             Ready, In progress, Failed...
 │   │   ├── ProgressCard.js            trip or manifest with a bar
 │   │   ├── StatTile.js                one number with a label
-│   │   ├── Timeline.js                history entries
 │   │   ├── PhotoField.js              take or retake a photo
 │   │   ├── SignatureField.js          sign with a finger
 │   │   ├── SlideToConfirm.js          slider for success or failure
-│   │   ├── CodeInput.js               type or scan a TN or HWB
+│   │   ├── Scanner.js                 type or scan a TN or HWB
 │   │   ├── MapView.js                 simple drawn map
 │   │   ├── BarChart.js
 │   │   └── LineChart.js
 │   │
 │   ├── constants/
 │   │   ├── statuses.js                the 14 Cerro statuses
-│   │   ├── reasons.js                 failure reasons
 │   │   ├── blowbagets.js              the 10 checklist items
+│   │   ├── incidents.js               types of incident
+│   │   ├── manifestTypes.js           words and failure reasons for pickup, delivery
+│   │   ├── formRules.js               rules for email and password
 │   │   └── roles.js                   the five roles and their home screens
+│   │
+│   ├── documents/                     papers, written as HTML
+│   │   ├── html.js                    the page around them
+│   │   ├── hwb.js                     the signed HWB
+│   │   └── labels.js                  QR labels
 │   │
 │   ├── offline/
 │   │   ├── queue.js                   rules: save, send, retry
 │   │   ├── sqliteStorage.js           keeps the queue on the phone
+│   │   ├── tripView.js                shows waiting updates in the lists
 │   │   └── index.js                   joins queue, storage and API
 │   │
 │   ├── store/
 │   │   ├── session.js                 token, user, role
-│   │   └── theme.js                   light or dark
+│   │   ├── prefs.js                   dark mode and other choices
+│   │   └── toast.js                   text of the short message
+│   │
+│   ├── theme.js                       light and dark colours
 │   │
 │   └── utils/
 │       ├── dates.js                   "Today, 1:30 PM"
-│       ├── money.js                   "₱18,500"
-│       └── hwbPdf.js                  builds the HWB as a PDF
+│       ├── words.js                   counts, phone numbers, joining text
+│       ├── names.js                   a name's initials
+│       ├── location.js                where a delivery happened
+│       ├── feedback.js                beep and vibration
+│       ├── useDiscardGuard.js         "Discard changes?"
+│       └── useServerForm.js           form that shows the server's errors
 │
 ├── mock-server/                       THE FAKE CERRO API
 │   ├── server.js                      starts on port 3000
@@ -157,6 +180,9 @@ cerro-mobile-practice/
 │   │   ├── app.js                     puts the routes together
 │   │   ├── store.js                   loads and saves data.json
 │   │   ├── auth.js                    checks the token and role
+│   │   ├── check.js                   checks what the app sent
+│   │   ├── dates.js                   days counted from today
+│   │   ├── tripRules.js               when a trip is ready or done
 │   │   └── routes/
 │   │       ├── auth.js
 │   │       ├── trips.js
@@ -179,16 +205,18 @@ cerro-mobile-practice/
 │   │       ├── alerts.js
 │   │       └── mock.js                reset the demo data
 │   ├── seed/
-│   │   ├── seed.js                    puts all made-up data together
-│   │   ├── users.js                   one demo account with all five roles
-│   │   ├── vehicles.js
-│   │   ├── shipments.js               bookings, TNs, HWBs, history
-│   │   ├── trips.js                   trips, PMs, DMs
+│   │   ├── seed.js                    trips, PMs, DMs; puts it all together
+│   │   ├── users.js                   the accounts from the prototype
+│   │   ├── shipments.js               companies and addresses of TNs, HWBs
+│   │   ├── history.js                 status steps of TNs and HWBs
+│   │   ├── worstCase.js               hard test data, see localhost:3000/mock
 │   │   ├── warehouse.js               transfers, exceptions
 │   │   └── management.js              sales, approvals, billing
 │   └── tests/                         written by Claude
+│       ├── account.test.js            sign up, passwords
 │       ├── auth.test.js
 │       ├── data.test.js
+│       ├── testData.test.js           switching the test data
 │       ├── trips.test.js
 │       ├── updates.test.js            pickup and delivery
 │       ├── dispatcher.test.js
@@ -198,7 +226,9 @@ cerro-mobile-practice/
 │
 ├── tests/
 │   └── offline/
-│       └── queue.test.js              written by Claude
+│       ├── queue.test.js              written by Claude
+│       ├── words.test.js              written by Claude
+│       └── tripView.test.js           written by Claude
 │
 ├── assets/                            app icon and splash image
 │

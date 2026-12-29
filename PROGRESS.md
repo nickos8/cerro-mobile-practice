@@ -4,16 +4,39 @@ Last updated: 2026-12-29
 
 ## Where we are
 
-**Phase: building. Task 1 of the plan (set up the app and server) started on Dec 28.**
+**Phase: the whole Driver role is built.** Modules 1 to 10 and 12 to 15 of the roadmap are done. Only module 11 (rehearsal, `IDEAS.md`, `README.md`) is left before the demo.
 
 ## Pick up here
 
-**Next: get "Hello Cerro" on the emulator, with `docs/SETUP.md`.** The steps were given to the developer on Dec 28, and no result has come back yet. No app or server code has been pushed. First check that the folder is `/mnt/c/dev/cerro-mobile-practice` (`C:\dev\cerro-mobile-practice` on Windows). Claude Code and git run in WSL; npm, npx, node and Expo run only in Windows PowerShell (step 0 of that file). Then check which files already exist on the laptop and continue from the first step that isn't done.
+**The Driver role works from start to end (Dec 29).** Checked on the emulator: sign-in, sign-up and forgot password; preparing offline data; vehicle check before and after the trip; trips; pickup and delivery, both success and failure; QR labels; signed HWB with share and print; history; offline updates and Sync logs; incident report; notifications; dark mode; reset. `npm test`: 68 pass. `expo-doctor`: 21 of 21.
 
-After that, in this order:
+Not checked: scanning a real barcode with the camera (typing the code works), a successful password change in the app (its error messages were checked), and anything on a real phone.
 
-1. **Fake server with login:** Steps 6 to 9 of Task 1 in the plan. The AI writes `mock-server/tests/auth.test.js`, then shows the server code in chat for the developer to type.
-2. **Task 2 onward**, one task per session. The calendar is at the top of the plan. Checkpoint: Task 7 should be done on Jan 4.
+- **Data:** the developer decided on Dec 29 to reuse all data in `docs/prototype`, the cleaned copy, including its accounts.
+- Accounts, all with password `demo1234`: `alex.sample@example.com` (driver, dispatcher, warehouse), `chris@example.com` (customer), `morgan@example.com` (management)
+- The role sheet opens only roles the account has. Others say "Not your role".
+- Differences from the prototype: dates inside trip, manifest and TN numbers follow today's date, and the second pickup manifest's area is Lapuz, to match its addresses.
+- At the developer's request, the AI typed this code. The developer should read through it before the demo, starting with `src/offline/queue.js`.
+- On the morning of the demo, use Settings, Reset demo data. The dates are built from that day.
+- Photos are black on the emulator. Expo's camera does that on purpose there; a real phone takes real photos.
+- The emulator's time zone is set to Asia/Manila.
+- A real phone can't reach the fake server yet, because the server only listens on this laptop.
+- Different from the plan: signatures are drawn with `react-native-svg`, not `react-native-signature-canvas`. Added: `lucide-react-native`, `qrcode-generator`, `expo-print`, `expo-sharing`, `expo-file-system`, `expo-audio`, `expo-asset`, `react-native-gesture-handler` and `expo-haptics`.
+- Motion (Dec 29): the slider runs on Reanimated, stays at the end when confirmed and vibrates; the shared `Button` shrinks 3% when pressed. Judge how smooth it feels on a real phone, not on the emulator.
+- Worst-case data (Dec 29): open `http://localhost:3000/mock` on the laptop to switch the trip screens to long, missing, empty or 1,000-row data. It never changes the real demo data. Nine problems it showed are fixed. Left for later: only draw the rows on screen when a manifest is very long, and ask how long names and addresses can be.
+
+To run it, use two Windows PowerShell windows in the project folder:
+
+1. `node mock-server/server.js`
+2. `npx expo start --android`
+
+**Where things run:** the AI may run inside WSL, working in `/mnt/c/dev/cerro-mobile-practice`. Git runs from WSL. Node, npm, Expo and the emulator always run on Windows, never with the Linux versions.
+
+Next, in this order:
+
+1. The developer reads the code and tries the app.
+2. **Task 15:** `IDEAS.md` in the developer's own words, `README.md`, and two rehearsals.
+3. **Phase 3, Dispatcher**, after the demo.
 
 At the end of each session: tick the plan's checkboxes, tick finished modules in `ROADMAP.md`, update this section, and commit.
 
@@ -23,7 +46,7 @@ At the end of each session: tick the plan's checkboxes, tick finished modules in
 
 | | Who |
 |---|---|
-| App and server code | The developer types it. The AI shows it in chat, one file at a time, and explains it |
+| App and server code | The AI typed the Driver role, at the developer's request (Dec 29) |
 | Test files (fake server, offline queue) | The AI writes them |
 | Docs | The AI writes them |
 | Emulator checks | The developer |
@@ -54,11 +77,11 @@ At the end of each session: tick the plan's checkboxes, tick finished modules in
 | 7. Developer answers 2 open questions | Done (see below) |
 | 8. Developer approves the design doc | Developer asked to stop planning and follow the prototype (Dec 28) |
 | 9. Day-by-day plan to the demo (superpowers `writing-plans`) | Draft done: `docs/superpowers/plans/2026-12-28-cerro-mobile-practice.md` |
-| 10. Build | Task 1 started, "Hello Cerro" not confirmed yet |
+| 10. Build | Driver role done (Tasks 1 to 14, plus phase 2). Task 15 is next |
 
 ## Answered questions (Dec 28)
 
-1. **Tests:** yes, the AI writes the test files (fake server endpoints and offline queue only); the developer types all app code.
+1. **Tests:** yes, the AI writes the test files (fake server endpoints and offline queue only); the developer types all app code. Changed on Dec 29: the AI typed the Driver role.
 2. **Cut order:** the proposed order, with a checkpoint on Jan 4, 2027. See section 6 of the design doc.
 
 ## Notes

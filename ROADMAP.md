@@ -10,16 +10,16 @@ The details of each step are in the [plan](docs/superpowers/plans/2026-12-28-cer
 
 | | Module | What you build | Prototype page | Done when | Day | Plan task |
 |---|---|---|---|---|---|---|
-| ⬜ | **1. Setup** | Expo app and an empty fake server | | "Hello Cerro" shows, and login works on the server | Dec 29 | 1 |
-| ⬜ | **2. Fake server** | Made-up data, vehicle check, trips, pickup, delivery | | All server tests pass | Dec 30, Jan 2 | 2, 3, 4 |
-| ⬜ | **3. Sign in** | Sign-in form, "Sign in as" sheet | 1 | You sign in as Driver | Jan 3 | 5 |
-| ⬜ | **4. Driver home** | Week numbers, three tiles, bottom bar, lock | 7 | Home shows, and trips are locked | Jan 3 | 6 |
-| ⬜ | **5. Vehicle check** | Odometer with photo, BLOWBAGETS checklist | 14 | Submitting it unlocks the trips | Jan 4 | 7 |
-| ⬜ | **6. My trips** | Trip list, Acknowledge, Can't take, PM and DM lists | 8, 9, 10 | You acknowledge a trip and open its PMs | Jan 5 | 8 |
-| ⬜ | **7. Pickup and delivery** | TN and HWB lists, sliders, form with details, photo and signature | 11, 12 | You finish one pickup and one delivery with proof | Jan 6, 7 | 9, 10 |
-| ⬜ | **8. History** | Status timeline of a TN or HWB | 30 (customer version) | You see the office steps and your own | Jan 8 | 11 |
-| ⬜ | **9. Offline and sync** | Saved updates, Sync logs, Settings | 3, 16 | An update made with the server off is sent when it is back on | Jan 9 | 12, 13 |
-| ⬜ | **10. Extras** | Sync log detail, barcode scan, location, report incident, notifications | 3, 7, 15 | As many as fit | Jan 10 | 14 |
+| ✅ | **1. Setup** | Expo app and an empty fake server | | "Hello Cerro" shows, and login works on the server | Dec 29 | 1 |
+| ✅ | **2. Fake server** | Made-up data, vehicle check, trips, pickup, delivery | | All server tests pass | Dec 30, Jan 2 | 2, 3, 4 |
+| ✅ | **3. Sign in** | Sign-in form, "Sign in as" sheet | 1 | You sign in as Driver | Jan 3 | 5 |
+| ✅ | **4. Driver home** | Week numbers, three tiles, bottom bar, lock | 7 | Home shows, and trips are locked | Jan 3 | 6 |
+| ✅ | **5. Vehicle check** | Odometer with photo, BLOWBAGETS checklist | 14 | Submitting it unlocks the trips | Jan 4 | 7 |
+| ✅ | **6. My trips** | Trip list, Acknowledge, Can't take, PM and DM lists | 8, 9, 10 | You acknowledge a trip and open its PMs | Jan 5 | 8 |
+| ✅ | **7. Pickup and delivery** | TN and HWB lists, sliders, form with details, photo and signature | 11, 12 | You finish one pickup and one delivery with proof | Jan 6, 7 | 9, 10 |
+| ✅ | **8. History** | Status timeline of a TN or HWB | 30 (customer version) | You see the office steps and your own | Jan 8 | 11 |
+| ✅ | **9. Offline and sync** | Saved updates, Sync logs, Settings | 3, 16 | An update made with the server off is sent when it is back on | Jan 9 | 12, 13 |
+| ✅ | **10. Extras** | Sync log detail, barcode scan, location, report incident, notifications | 3, 7, 15 | As many as fit | Jan 10 | 14 |
 | ⬜ | **11. Demo** | `IDEAS.md`, `README.md`, two rehearsals | | The demo runs twice without a problem | Jan 11 | 15 |
 
 ## Why this order
@@ -39,10 +39,10 @@ One session is about 2 hours. These counts are estimates; the first modules of p
 
 | | Module | What you build | Prototype page | Sessions |
 |---|---|---|---|---|
-| ⬜ | **12. Incidents and notifications** | Report incident, the bell and its list (whatever module 10 didn't reach) | 7, 15 | 1 |
-| ⬜ | **13. Return check and offline screens** | Post-trip vehicle check, "Preparing offline data", update check when the app opens | 5, 6, 14 | 2 |
-| ⬜ | **14. Signed HWB and labels** | HWB as a PDF with the signature, share, QR labels for each piece | 13 | 2 |
-| ⬜ | **15. Accounts and dark mode** | Sign-up, forgot and change password, dark mode | 1, 2, 4 | 1 |
+| ✅ | **12. Incidents and notifications** | Report incident, the bell and its list (whatever module 10 didn't reach) | 7, 15 | 1 |
+| ✅ | **13. Return check and offline screens** | Post-trip vehicle check, "Preparing offline data", update check when the app opens | 5, 6, 14 | 2 |
+| ✅ | **14. Signed HWB and labels** | HWB as a PDF with the signature, share, QR labels for each piece | 13 | 2 |
+| ✅ | **15. Accounts and dark mode** | Sign-up, forgot and change password, dark mode | 1, 2, 4 | 1 |
 
 ### Phase 3: Dispatcher (about 8 sessions)
 

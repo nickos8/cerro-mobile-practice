@@ -171,9 +171,9 @@ Error answers are `{ message }`:
 
 **Produces:** `createApp({ dataFile }) -> Express app` (a named export of `mock-server/src/app.js`)
 
-- [ ] **Step 1:** In the folder *above* the repo, run `npx create-expo-app@latest cerro-temp --template blank@sdk-57 --no-install`. Copy only `app.json`, `package.json`, `.gitignore` and `assets/` into the repo, then delete `cerro-temp`. Don't copy any other file, because an `AGENTS.md` or `CLAUDE.md` from the template would replace ours.
-- [ ] **Step 2:** In `package.json` set `"name": "cerro-mobile-practice"` and `"main": "expo-router/entry"`. In `app.json` set the name and slug to match and add `"scheme": "cerropractice"`. Add `mock-server/data.json` to `.gitignore`.
-- [ ] **Step 3:** Install, in this order. `react-dom` is needed even though we don't use the web: without it, the third command fails with a version conflict.
+- [x] **Step 1:** In the folder *above* the repo, run `npx create-expo-app@latest cerro-temp --template blank@sdk-57 --no-install`. Copy only `app.json`, `package.json`, `.gitignore` and `assets/` into the repo, then delete `cerro-temp`. Don't copy any other file, because an `AGENTS.md` or `CLAUDE.md` from the template would replace ours.
+- [x] **Step 2:** In `package.json` set `"name": "cerro-mobile-practice"` and `"main": "expo-router/entry"`. In `app.json` set the name and slug to match and add `"scheme": "cerropractice"`. Add `mock-server/data.json` to `.gitignore`.
+- [x] **Step 3:** Install, in this order. `react-dom` is needed even though we don't use the web: without it, the third command fails with a version conflict.
 
 ```powershell
 npm install
@@ -182,14 +182,14 @@ npm install nativewind@4.2.7 axios @tanstack/react-query zustand zod react-hook-
 npm install -D tailwindcss@^3.4.17 babel-preset-expo@~57.0.0
 ```
 
-- [ ] **Step 4:** Add the NativeWind config files: `babel-preset-expo` with `jsxImportSource: 'nativewind'` plus `nativewind/babel`; `withNativeWind(getDefaultConfig(__dirname), { input: './global.css' })`; Tailwind `content` of `./app/**/*.js` and `./src/**/*.js`, with the colours from "Look".
-- [ ] **Step 5:** Type `app/_layout.js` (imports `../global.css`, loads Barlow, shows a `Stack`) and an `app/index.js` with one teal "Hello". Run `npx expo start --android`. Expected: teal text on the emulator. If Expo Go reports a different SDK, install its SDK 57 build from expo.dev/go.
-- [ ] **Step 6:** Create `mock-server/package.json` with `"type": "module"`, then run `npm install express` and `npm install -D supertest` inside `mock-server/`. Add this script to the root `package.json`: `"test": "node --test \"mock-server/tests/*.test.js\" \"tests/offline/*.test.js\""`.
-- [ ] **Step 7 (AI):** Write `auth.test.js`:
+- [x] **Step 4:** Add the NativeWind config files: `babel-preset-expo` with `jsxImportSource: 'nativewind'` plus `nativewind/babel`; `withNativeWind(getDefaultConfig(__dirname), { input: './global.css' })`; Tailwind `content` of `./app/**/*.js` and `./src/**/*.js`, with the colours from "Look".
+- [x] **Step 5:** Type `app/_layout.js` (imports `../global.css`, loads Barlow, shows a `Stack`) and an `app/index.js` with one teal "Hello". Run `npx expo start --android`. Expected: teal text on the emulator. If Expo Go reports a different SDK, install its SDK 57 build from expo.dev/go.
+- [x] **Step 6:** Create `mock-server/package.json` with `"type": "module"`, then run `npm install express` and `npm install -D supertest` inside `mock-server/`. Add this script to the root `package.json`: `"test": "node --test \"mock-server/tests/*.test.js\" \"tests/offline/*.test.js\""`.
+- [x] **Step 7 (AI):** Write `auth.test.js`:
   - correct login gives 200, a `token`, and `user.roles` equal to `['driver']`
   - wrong password gives 401 and `message` "Wrong email or password"
   - `GET /api/user` gives 401 without a token, and the user with one
-- [ ] **Step 8:** Type the server. The demo account is `driver@example.com` / `demo1234`. Allow bodies up to `10mb`, because photos travel as text. Run `npm test`. Expected: all pass.
+- [x] **Step 8:** Type the server. The demo account is `alex.sample@example.com` / `demo1234`. Allow bodies up to `10mb`, because photos travel as text. Run `npm test`. Expected: all pass.
 - [ ] **Step 9:** Commit: `set up app and fake server with login`.
 
 If setup eats the whole session, move Steps 6 to 8 to Dec 30. Setup is the least predictable part of the plan.
@@ -202,13 +202,13 @@ If setup eats the whole session, move Steps 6 to 8 to Dec 30. Setup is the least
 - `buildSeed(today: 'YYYY-MM-DD') -> data`
 - `createStore({ dataFile }) -> { data, save(), reset() }`. `reset()` keeps `data.tokens`.
 
-**Seed data:** 6 bookings, 14 TNs and 8 HWBs. Clients are names like "Sample Trading"; consignees are names like "Demo Store".
+**Seed data (changed Dec 29):** the 12 TNs, 10 HWBs, people and trips of the cleaned prototype.
 - Trip 1, today, `for_acknowledgement`: two PMs, with 4 and 2 TNs (5 at "For pickup first attempt", 1 at "For pickup second attempt" with an earlier "Failed" in its history) and one DM with 3 HWBs at "Received at Destination".
 - Trip 2, tomorrow, `for_acknowledgement`: one PM with 3 TNs, one DM with 2 HWBs. Trip 3, yesterday, `completed`, with one failed TN and one delivered HWB. Its results are already in the history.
 - The rest are at in-between statuses, for the timeline.
 - Every HWB has its full office history, from "Initiated" to its current status, with "HWB created" as a remark.
 
-- [ ] **Step 1 (AI):** Write `data.test.js`:
+- [x] **Step 1 (AI):** Write `data.test.js`:
   - trips returns 3 trips, and `vehicle.status` is `check_needed`
   - every status in the seed is one of the 14 names in the spec
   - an HWB's history starts with "Initiated" and its last entry equals its current status
@@ -216,9 +216,9 @@ If setup eats the whole session, move Steps 6 to 8 to Dec 30. Setup is the least
   - **restart:** a second `createApp` on the same `dataFile` accepts the first one's token
   - a damaged `data.json` loads the seed instead of crashing
   - reset puts the seed back and the token still works
-- [ ] **Step 2:** Run `npm test`. Expected: the new tests fail.
-- [ ] **Step 3:** Type the seed, store and routes. `save()` writes a temporary file and then renames it, so stopping the server halfway can't damage the data.
-- [ ] **Step 4:** Run `npm test`. Expected: all pass.
+- [x] **Step 2:** Run `npm test`. Expected: the new tests fail.
+- [x] **Step 3:** Type the seed, store and routes. `save()` writes a temporary file and then renames it, so stopping the server halfway can't damage the data.
+- [x] **Step 4:** Run `npm test`. Expected: all pass.
 - [ ] **Step 5:** Commit: `add made-up data and timelines`.
 
 The dates in the data are built from today's date, so **reset the demo data on the morning of the demo**.
@@ -227,7 +227,7 @@ The dates in the data are built from today's date, so **reset the demo data on t
 
 **Files:** routes `vehicleChecks.js`, `trips.js`. Test: `mock-server/tests/trips.test.js`
 
-- [ ] **Step 1 (AI):** Write `trips.test.js`:
+- [x] **Step 1 (AI):** Write `trips.test.js`:
   - all 10 items OK gives `released`; the fake server plays the dispatcher and verifies at once
   - a non-critical defect gives `released`; a critical defect gives `on_hold`
   - fewer than 10 items, a missing `odometer_photo`, or an odometer below `last_odometer_km` gives 422
@@ -235,16 +235,16 @@ The dates in the data are built from today's date, so **reset the demo data on t
   - acknowledge or decline before the vehicle is released gives 403
   - acknowledge moves the trip to `ready`; a second time gives 409
   - decline removes the trip from the list; declining a `ready` trip gives 422
-- [ ] **Step 2:** Run `npm test`, and see the new tests fail.
-- [ ] **Step 3:** Type the routes. Each one calls `store.save()` before answering.
-- [ ] **Step 4:** Run `npm test`. Expected: all pass.
+- [x] **Step 2:** Run `npm test`, and see the new tests fail.
+- [x] **Step 3:** Type the routes. Each one calls `store.save()` before answering.
+- [x] **Step 4:** Run `npm test`. Expected: all pass.
 - [ ] **Step 5:** Commit: `add vehicle check and trip actions`.
 
 ### Task 4: Pickup and delivery, server (2 h)
 
 **Files:** routes `pickup.js`, `delivery.js`. Test: `mock-server/tests/updates.test.js`
 
-- [ ] **Step 1 (AI):** Write `updates.test.js`:
+- [x] **Step 1 (AI):** Write `updates.test.js`:
   - accept sets "Accepted by courier", from a first or a second attempt
   - accept without `released_by_type`, `released_by`, `photo` or `signature` gives 422
   - fail sets "Failed"; a missing reason or remarks gives 422; a missing photo or signature is fine
@@ -256,9 +256,9 @@ The dates in the data are built from today's date, so **reset the demo data on t
   - failed delivery adds "Delivery attempt" and then "Failed Delivery"; a missing reason or remarks gives 422
   - two results in one call, one of them invalid: 422 and neither is saved
   - the trip becomes `completed` when every TN and HWB in it has a result
-- [ ] **Step 2:** Run `npm test`, and see the new tests fail.
-- [ ] **Step 3:** Type the routes. Check for an existing result first, then the trip, then the body.
-- [ ] **Step 4:** Run `npm test`. Expected: all pass. The fake server is finished.
+- [x] **Step 2:** Run `npm test`, and see the new tests fail.
+- [x] **Step 3:** Type the routes. Check for an existing result first, then the trip, then the body.
+- [x] **Step 4:** Run `npm test`. Expected: all pass. The fake server is finished.
 - [ ] **Step 5:** Commit: `add pickup and delivery updates`.
 
 ### Task 5: Sign in and pick a role (2 h)
@@ -270,10 +270,10 @@ The dates in the data are built from today's date, so **reset the demo data on t
 - `useSession()`: `{ token, user, role, ready, signIn(email, password), pickRole(role), restore(), signOut() }`. The token and role are kept in `expo-secure-store`.
 - `<Sheet open onClose title>`: the panel that slides up from the bottom, built on React Native's `Modal`
 
-- [ ] **Step 1:** Type the API client and the session store. A `401` from any call except login signs the user out.
-- [ ] **Step 2:** Type the sign-in form with React Hook Form and Zod: the email must look like an email, the password can't be empty.
-- [ ] **Step 3:** Type the "Sign in as" sheet with the five roles. Driver works; the others say "Coming soon". Change `app/index.js` from "Hello" to a redirect: sign-in when signed out, `/driver` when signed in.
-- [ ] **Step 4:** Check on the emulator: a wrong password shows the server's message; with the server stopped, the message is "Can't reach the server"; after signing in, closing and reopening the app keeps you signed in.
+- [x] **Step 1:** Type the API client and the session store. A `401` from any call except login signs the user out.
+- [x] **Step 2:** Type the sign-in form with React Hook Form and Zod: the email must look like an email, the password can't be empty.
+- [x] **Step 3:** Type the "Sign in as" sheet with the five roles. Driver works; the others say "Coming soon". Change `app/index.js` from "Hello" to a redirect: sign-in when signed out, `/driver` when signed in.
+- [x] **Step 4:** Check on the emulator: a wrong password shows the server's message; with the server stopped, the message is "Can't reach the server"; after signing in, closing and reopening the app keeps you signed in.
 - [ ] **Step 5:** Commit: `add sign in and role`.
 
 ### Task 6: Home and bottom bar (2 h)
@@ -282,10 +282,10 @@ The dates in the data are built from today's date, so **reset the demo data on t
 
 **Produces:** `useTrips()`: TanStack Query result with `data: { vehicle, week, trips }`, query key `['trips']`
 
-- [ ] **Step 1:** Type `useTrips` and the bottom bar. Scan shows "Coming soon" until Task 14. Settings has only Sign out, with the prototype's "Sign out?" question.
-- [ ] **Step 2:** Type the home screen: greeting, this week's three numbers with bars, the three tiles, and the card for the trip in progress. Report incident says "Coming soon".
-- [ ] **Step 3:** Add the lock: until `vehicle.status` is `released`, My trips, Report incident, Scan and the trip card are grey and can't be tapped, and "Do your vehicle check first" shows. `on_hold` shows "Vehicle on hold. Wait for a replacement vehicle."
-- [ ] **Step 4:** Check on the emulator: signed in, everything but Vehicle check and Settings is locked.
+- [x] **Step 1:** Type `useTrips` and the bottom bar. Scan shows "Coming soon" until Task 14. Settings has only Sign out, with the prototype's "Sign out?" question.
+- [x] **Step 2:** Type the home screen: greeting, this week's three numbers with bars, the three tiles, and the card for the trip in progress. Report incident says "Coming soon".
+- [x] **Step 3:** Add the lock: until `vehicle.status` is `released`, My trips, Report incident, Scan and the trip card are grey and can't be tapped, and "Do your vehicle check first" shows. `on_hold` shows "Vehicle on hold. Wait for a replacement vehicle."
+- [x] **Step 4:** Check on the emulator: signed in, everything but Vehicle check and Settings is locked.
 - [ ] **Step 5:** Commit: `add home`.
 
 ### Task 7: Vehicle check, and checkpoint (2 h)
@@ -298,11 +298,11 @@ The dates in the data are built from today's date, so **reset the demo data on t
 - `key` names the record: `vehicle:<date>`, `trip:<id>`, `trn:<id>`, `hwb:<id>`
 - `<PhotoField value onChange label />`: opens the camera, gives base64 text, taken at quality `0.3` to keep it small, with "Retake"
 
-- [ ] **Step 1:** Type `submitUpdate` and `PhotoField`. If camera permission is refused, show a message with a button to ask again, not a blank screen.
-- [ ] **Step 2:** Type the odometer sheet. It opens first; "Continue to checklist" stays off until there is a reading and a photo.
-- [ ] **Step 3:** Type the checklist: OK or Defect on each item, a count such as "3/10", and "Mark rest OK", which leaves answered items alone. Defect opens a note, a photo and the "Critical defect" switch.
-- [ ] **Step 4:** Submit stays off until all 10 are answered. With a critical defect it turns red and says "Submit and flag vehicle". Then show the result screen: "Sent for verification" or "Vehicle flagged · on hold".
-- [ ] **Step 5:** Check on the emulator: all OK unlocks home. After a reset (`curl.exe -X POST http://localhost:3000/api/mock/reset -H "Authorization: Bearer <token>"`), a critical defect keeps it locked.
+- [x] **Step 1:** Type `submitUpdate` and `PhotoField`. If camera permission is refused, show a message with a button to ask again, not a blank screen.
+- [x] **Step 2:** Type the odometer sheet. It opens first; "Continue to checklist" stays off until there is a reading and a photo.
+- [x] **Step 3:** Type the checklist: OK or Defect on each item, a count such as "3/10", and "Mark rest OK", which leaves answered items alone. Defect opens a note, a photo and the "Critical defect" switch.
+- [x] **Step 4:** Submit stays off until all 10 are answered. With a critical defect it turns red and says "Submit and flag vehicle". Then show the result screen: "Sent for verification" or "Vehicle flagged · on hold".
+- [x] **Step 5:** Check on the emulator: all OK unlocks home. After a reset (`curl.exe -X POST http://localhost:3000/api/mock/reset -H "Authorization: Bearer <token>"`), a critical defect keeps it locked.
 - [ ] **Step 6:** Commit: `add vehicle check`.
 - [ ] **Step 7: Checkpoint.** Compare with the calendar, decide whether Task 14 stays, and write the decision in `PROGRESS.md`.
 
@@ -314,11 +314,11 @@ The dates in the data are built from today's date, so **reset the demo data on t
 - `<Tabs options value onChange />`, with counts such as "Pending · 4"
 - `<ProgressCard title subtitle badge done total unit onPress />`, used for trips, PMs and DMs
 
-- [ ] **Step 1:** Type the shared components.
-- [ ] **Step 2:** Type My trips: the two tabs, and a badge of Acknowledge, Ready, In progress, Done, or "1 failed" for a finished trip with failures. Pull down to refresh.
-- [ ] **Step 3:** Type the trip sheet. A new trip shows Acknowledge and Can't take. The others show Pickup and Delivery, each with its number of manifests.
-- [ ] **Step 4:** Type the manifest list, one screen for both types.
-- [ ] **Step 5:** Check on the emulator: acknowledge trip 1 and open its PM list; "Can't take" on trip 2 makes it disappear.
+- [x] **Step 1:** Type the shared components.
+- [x] **Step 2:** Type My trips: the two tabs, and a badge of Acknowledge, Ready, In progress, Done, or "1 failed" for a finished trip with failures. Pull down to refresh.
+- [x] **Step 3:** Type the trip sheet. A new trip shows Acknowledge and Can't take. The others show Pickup and Delivery, each with its number of manifests.
+- [x] **Step 4:** Type the manifest list, one screen for both types.
+- [x] **Step 5:** Check on the emulator: acknowledge trip 1 and open its PM list; "Can't take" on trip 2 makes it disappear.
 - [ ] **Step 6:** Commit: `add trips and manifest lists`.
 
 ### Task 9: One manifest, with sliders (2 h)
@@ -329,11 +329,11 @@ The dates in the data are built from today's date, so **reset the demo data on t
 - `<SlideToConfirm label tone onConfirm />`: `tone` is `success` or `danger`. It fires past 85% of the way; before that it slides back. Built with React Native's `PanResponder`, so there is nothing new to install.
 - `<CodeInput onCode={(text) => void} />`: a text box, trimmed and upper-cased. Task 14 adds the camera.
 
-- [ ] **Step 1:** Type the list: number, name, contact, phone, pieces. Finished rows go to Completed with "Picked up", "Delivered" or "Failed", and can't be opened for an update.
-- [ ] **Step 2:** Type the details sheet: shipper, consignee, contact, phone, address, and a "See history" link.
-- [ ] **Step 3:** Type the slider, and put two in the sheet. Each opens `app/driver/update/[type]/[id]` with `result` set to `ok` or `fail`. For screen readers, a double tap does the same as sliding.
-- [ ] **Step 4:** Add the box to type a TN or HWB. A match opens its details sheet. One that isn't on this manifest shows "Not on this manifest".
-- [ ] **Step 5:** Check on the emulator: slide halfway and let go, and it returns; slide fully, and the form opens.
+- [x] **Step 1:** Type the list: number, name, contact, phone, pieces. Finished rows go to Completed with "Picked up", "Delivered" or "Failed", and can't be opened for an update.
+- [x] **Step 2:** Type the details sheet: shipper, consignee, contact, phone, address, and a "See history" link.
+- [x] **Step 3:** Type the slider, and put two in the sheet. Each opens `app/driver/update/[type]/[id]` with `result` set to `ok` or `fail`. For screen readers, a double tap does the same as sliding.
+- [x] **Step 4:** Add the box to type a TN or HWB. A match opens its details sheet. One that isn't on this manifest shows "Not on this manifest".
+- [x] **Step 5:** Check on the emulator: slide halfway and let go, and it returns; slide fully, and the form opens.
 - [ ] **Step 6:** Commit: `add manifest screen`.
 
 ### Task 10: Three-step update form (2 h)
@@ -353,11 +353,11 @@ Choices, from the prototype:
 | Who | Released by Shipper, Released by Authorized Representative | Received by Consignee, Received by Authorized Representative |
 | Failure reasons | Shipper not available, Cargo not ready, Wrong address, Refused by shipper | Consignee not available, Refused by consignee, Incomplete address, Rescheduled by consignee |
 
-- [ ] **Step 1:** Type the frame: three steps with a bar, Back and Next, teal for success and red for failure.
-- [ ] **Step 2:** Type step 1 (who and name, or reason and remarks), step 2 (photo) and step 3 (signature and printed name). Next and Submit stay off until that step has what the server needs. Turn off page scrolling while the finger is on the signature box.
-- [ ] **Step 3:** Leaving a half-filled form, also with Android's back button, asks "Discard changes?".
-- [ ] **Step 4:** After Submit, a success shows a short "Pickup successful" or "Delivery successful" screen, and a failure goes back to the list. Refresh trips after each update.
-- [ ] **Step 5:** Check on the emulator: one success and one failure for a pickup, and the same for a delivery. The counts on the manifest and trip change.
+- [x] **Step 1:** Type the frame: three steps with a bar, Back and Next, teal for success and red for failure.
+- [x] **Step 2:** Type step 1 (who and name, or reason and remarks), step 2 (photo) and step 3 (signature and printed name). Next and Submit stay off until that step has what the server needs. Turn off page scrolling while the finger is on the signature box.
+- [x] **Step 3:** Leaving a half-filled form, also with Android's back button, asks "Discard changes?".
+- [x] **Step 4:** After Submit, a success shows a short "Pickup successful" or "Delivery successful" screen, and a failure goes back to the list. Refresh trips after each update.
+- [x] **Step 5:** Check on the emulator: one success and one failure for a pickup, and the same for a delivery. The counts on the manifest and trip change.
 - [ ] **Step 6:** Commit: `add update form with proof`.
 
 This is the fullest session. If it runs over, finish Step 3 on Jan 8.
@@ -366,9 +366,9 @@ This is the fullest session. If it runs over, finish Step 3 on Jan 8.
 
 **Files:** `app/history/[type]/[id].js`, `src/api/history.js`
 
-- [ ] **Step 1:** Type the timeline in the style of the prototype's customer tracking screen: newest at the top; each entry shows status, time, who, and a "Web" or "Mobile" tag.
-- [ ] **Step 2:** Make finished rows on a manifest open their history when tapped.
-- [ ] **Step 3:** Check on the emulator: finish every TN and HWB in trip 1 and see it move to Completed. Open an HWB and see the office steps and your own.
+- [x] **Step 1:** Type the timeline in the style of the prototype's customer tracking screen: newest at the top; each entry shows status, time, who, and a "Web" or "Mobile" tag.
+- [x] **Step 2:** Make finished rows on a manifest open their history when tapped.
+- [x] **Step 3:** Check on the emulator: finish every TN and HWB in trip 1 and see it move to Completed. Open an HWB and see the office steps and your own.
 - [ ] **Step 4:** Commit: `add history`. Goals 1 and 2 are done. Use what is left of the session to catch up.
 
 ### Task 12: Offline queue logic (2 h)
@@ -385,7 +385,7 @@ This is the fullest session. If it runs over, finish Step 3 on Jan 8.
 
 The file has no imports, so the tests run in plain Node with a pretend storage and server.
 
-- [ ] **Step 1 (AI):** Write `queue.test.js`:
+- [x] **Step 1 (AI):** Write `queue.test.js`:
   - `add` saves the item as `waiting`, with `tapped_at` from `now()`, also inside `body`
   - a successful flush marks it `sent`; `tapped_at` doesn't change
   - server unreachable: the item stays `waiting`, and the flush stops there, so the order is kept
@@ -396,9 +396,9 @@ The file has no imports, so the tests run in plain Node with a pretend storage a
   - two `flush` calls at the same moment: each item is sent once
   - an item added during a flush is sent too
   - a new queue on the same storage still has the waiting items
-- [ ] **Step 2:** Run `npm test`, and see the new tests fail.
-- [ ] **Step 3:** Type `queue.js`. Read it slowly: this is the part your senior is most likely to ask about.
-- [ ] **Step 4:** Run `npm test`. Expected: all pass.
+- [x] **Step 2:** Run `npm test`, and see the new tests fail.
+- [x] **Step 3:** Type `queue.js`. Read it slowly: this is the part your senior is most likely to ask about.
+- [x] **Step 4:** Run `npm test`. Expected: all pass.
 - [ ] **Step 5:** Commit: `add offline queue`.
 
 ### Task 13: Queue in the app, Sync logs, Settings (2 h)
@@ -410,12 +410,12 @@ The file has no imports, so the tests run in plain Node with a pretend storage a
 - `queue`: the app's one queue
 - `useQueue()`: the current list of items, updated through `onChange`
 
-- [ ] **Step 1:** Type the storage: one table, with `body` saved as JSON text.
-- [ ] **Step 2:** Change the inside of `submitUpdate`: `add`, then `flush`, then return the item's state. Flush every 5 seconds while something is waiting, and when the app comes to the front. Refresh trips whenever an item leaves `waiting`.
-- [ ] **Step 3:** In the lists, a TN or HWB with a waiting item shows "Waiting to send" and no buttons.
-- [ ] **Step 4:** Type Sync logs: the counts of waiting, sent today and failed, a "Sync now" button, and one line per update with its record, tapped time and state. On home, show the "You're offline" banner while something is waiting and the server can't be reached.
-- [ ] **Step 5:** Add to Settings: a link to Sync logs, and Reset demo data, which asks first, then resets the server and clears the queue. If the server can't be reached, it clears nothing and says so.
-- [ ] **Step 6:** Check on the emulator: stop the server, deliver an HWB, and see it waiting. Close and reopen the app: still waiting in Sync logs. Start the server: sent within about 5 seconds, and the timeline shows the time you tapped.
+- [x] **Step 1:** Type the storage: one table, with `body` saved as JSON text.
+- [x] **Step 2:** Change the inside of `submitUpdate`: `add`, then `flush`, then return the item's state. Flush every 5 seconds while something is waiting, and when the app comes to the front. Refresh trips whenever an item leaves `waiting`.
+- [x] **Step 3:** In the lists, a TN or HWB with a waiting item shows "Waiting to send" and no buttons.
+- [x] **Step 4:** Type Sync logs: the counts of waiting, sent today and failed, a "Sync now" button, and one line per update with its record, tapped time and state. On home, show the "You're offline" banner while something is waiting and the server can't be reached.
+- [x] **Step 5:** Add to Settings: a link to Sync logs, and Reset demo data, which asks first, then resets the server and clears the queue. If the server can't be reached, it clears nothing and says so.
+- [x] **Step 6:** Check on the emulator: stop the server, deliver an HWB, and see it waiting. Close and reopen the app: still waiting in Sync logs. Start the server: sent within about 5 seconds, and the timeline shows the time you tapped.
 - [ ] **Step 7:** Commit: `send updates through the offline queue`. Goal 4 is done.
 
 After reopening the app with the server stopped, the trip list can't load; only waiting updates are kept. That is within the spec, but don't do it in the demo.
@@ -424,12 +424,12 @@ After reopening the app with the server stopped, the trip list can't load; only 
 
 Stop when time runs out. Items 1 to 3 are your cut list backwards. Items 4 to 6 are new from the prototype and are cut before those.
 
-- [ ] **1. Sync logs detail:** tap a line to see the note, sent time and what was sent (without the photo text).
-- [ ] **2. Barcode scanning:** a camera button inside `CodeInput`, and the Scan button in the bottom bar. A scan opens the details sheet of the matching TN or HWB. One scan gives one result, even while the code stays in view. The text box stays.
-- [ ] **3. Location on delivery:** ask for it on Submit, wait up to 5 seconds, and send `null` if refused or too slow. It must never block a delivery.
-- [ ] **4. Report incident:** type, what happened, up to 3 photos. Needs one new server route, `POST /api/mobile/incidents`, sent through `submitUpdate`.
-- [ ] **5. Notifications:** a bell on home with a list worked out from the trips and vehicle status. No new server route.
-- [ ] **6. Offline download screen, return check, dark mode:** only if everything above is done.
+- [x] **1. Sync logs detail:** tap a line to see the note, sent time and what was sent (without the photo text).
+- [x] **2. Barcode scanning:** a camera button inside `CodeInput`, and the Scan button in the bottom bar. A scan opens the details sheet of the matching TN or HWB. One scan gives one result, even while the code stays in view. The text box stays.
+- [x] **3. Location on delivery:** ask for it on Submit, wait up to 5 seconds, and send `null` if refused or too slow. It must never block a delivery.
+- [x] **4. Report incident:** type, what happened, up to 3 photos. Needs one new server route, `POST /api/mobile/incidents`, sent through `submitUpdate`.
+- [x] **5. Notifications:** a bell on home with a list worked out from the trips and vehicle status. No new server route.
+- [x] **6. Offline download screen, return check, dark mode:** only if everything above is done.
 - [ ] Commit after each one.
 
 ### Task 15: Rehearse and write IDEAS.md (2 h)
